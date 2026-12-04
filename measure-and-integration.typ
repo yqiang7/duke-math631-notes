@@ -310,7 +310,7 @@ then $inter.big_(n = 1)^infinity A_n in cal(S)$.
 ]
 
 #remark[
-  This statement is not true for Riemann
+  The corresponding statement is not true for Riemann
   integrable functions. Consider
   $
     f(x) =
