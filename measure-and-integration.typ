@@ -502,6 +502,30 @@ then $inter.big_(n = 1)^infinity A_n in cal(S)$.
   disjoint uncountable sets in $cal(S)$.
 ]
 
+#proposition[
+  Let $(X, cal(S), mu)$ be a measure space.
+  + If $D, E in cal(S)$ with
+    $D subset.eq E$, then $mu(D) <= mu(E)$.
+  + (Countable subadditivity) If $E_n in cal(S)$,
+    then $mu(union.big_(n = 1)^infinity E_n) <= sum_(n = 1)^infinity mu(E_n)$.
+]
+
+#proof[
+  (1) Write the disjoint union
+  $E = D union (E without D)$, so
+  $mu(E) = mu(D) + mu(E without D) >= mu(D)$.
+
+  (2) Write the disjoint union
+  $union.big_(n = 1)^infinity E_n = union.big_(n = 1)^infinity (E_n without E_(n - 1))$, so
+  $
+  mu(union.big_(n = 1)^infinity E_n)
+  = sum_(n = 1)^infinity mu(E_n without E_(n - 1))
+  <= sum_(n = 1)^(infinity) mu(E_n)
+  $
+  by countable additivity and (1) applied to each term
+  in the sum.
+]
+
 #theorem[
   Let $(X, cal(S), mu)$ be a measure space.
   + If $D, E in cal(S)$ with $D subset.eq E$, then $mu(E without D) = mu(E) - mu(D)$ provided $mu(D) < infinity$.
@@ -571,6 +595,42 @@ then $inter.big_(n = 1)^infinity A_n in cal(S)$.
   $delta > 0$, there exists $E in cal(S)$
   such that $f_k -> f$ uniformly on $E$ and
   $mu(X without E) < delta$.
+]
+
+#proof[
+  For any $m, n >= 1$, define
+  $
+    A_(m, n)
+    = inter.big_(k = m)^infinity {x in X : |f_k (x) - f(x)| < 1 slash n},
+  $
+  and note $union.big_(m = 1)^infinity A_(m, n) = X$
+  for any $n$.
+  Moreover, $A_(m, n)$ is increasing in $m$ and
+  measurable, so
+  $
+  mu(X without A_(m, n))
+  limits(stretch(->))_(m -> infinity) 0
+  $
+  (since $mu(A_(m, n)) -> mu(X)$ as $m -> infinity$ and
+  $mu(X) < infinity$). So for each $n$, we can choose
+  $m_n$ with
+  $
+    mu(X without A_(m_n, n)) < delta slash 2^n.
+  $
+  Now set $E = inter.big_(n = 1)^infinity A_(m_n, n)$.
+  Since $X without inter.big_(n = 1)^infinity A_(m_n, n) = union.big_(n = 1)^infinity (X without A_(m_n, n))$,
+  by subadditivity
+  $
+  mu(X without E)
+  <= sum_(n = 1)^infinity mu(X without A_(m_n, n))
+  < delta.
+  $
+  Finally, we claim that
+  $f_k -> f$ uniformly on $E$. For any $epsilon > 0$,
+  choose $n >= 1$ such that $1 slash n < epsilon$.
+  Then since $E subset.eq A_(m_n, n)$, for
+  every $k >= m_n$ we have
+  $|f_k (x) - f(x)| < 1 slash n < epsilon$.
 ]
 
 == Integration
