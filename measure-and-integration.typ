@@ -950,7 +950,9 @@ then $inter.big_(n = 1)^infinity A_n in cal(S)$.
 
 #theorem[
   Let $(X, cal(S), mu)$ be a measure space, and
-  $f, g : X -> [-infinity, infinity]$ integrable.
+  $f, g : X -> [-infinity, infinity]$ be
+  measurable functions with
+  $integral_X |f| thin d mu, integral_X |g| thin d mu < infinity$.
   Then
   $
     integral_X (f + g) thin d mu
@@ -1046,7 +1048,7 @@ then $inter.big_(n = 1)^infinity A_n in cal(S)$.
   $
     sup_E abs(f_k - f) <= epsilon / (2 mu(E))
   $
-  for all $k >= N$, so we can estimate
+  for all $k >= N$, so for $k >= N$ we can estimate
   $
     integral_X abs(f - f_k) thin d mu
     &= integral_(X without E) |f - f_k| thin d mu
@@ -1080,8 +1082,9 @@ then $inter.big_(n = 1)^infinity A_n in cal(S)$.
   $j -> infinity$, we get
   $
   integral_X g_k thin d mu
-  <= liminf_(j -> infinity) integral_X f_j thin d mu.
+  <= liminf_(j -> infinity) integral_X f_j thin d mu
   $
+  for all $k >= 1$.
   Now taking $k -> infinity$,
   by the monotone convergence theorem we get
   $
@@ -1089,6 +1092,37 @@ then $inter.big_(n = 1)^infinity A_n in cal(S)$.
   >= lim_(k -> infinity) integral_X g_k thin d mu
   = integral_X lim_(k -> infinity) g_k thin d mu
   = integral_X liminf_(k -> infinity) f_k thin d mu. #qedhere
+  $
+]
+
+#definition[
+  Let $(X, cal(S), mu)$ be a measure space.
+  If some property holds on a measurable
+  set $E subset.eq X$
+  with $mu(X without E) = 0$,
+  we say that it holds _almost everywhere_
+  (a.e.).
+]
+
+#remark[
+  In the statements of the monotone
+  and bounded convergence theorem, one can
+  replace pointwise convergence with
+  pointwise a.e. convergence.
+]
+
+#theorem("Dominated convergence")[
+  Let $(X, cal(S), mu)$ be a measure space.
+  Let $f_k : X -> [-infinity, infinity]$
+  be measurable functions such that
+  $f_k -> f$ pointwise a.e. Assume that
+  there exists measurable $g : X -> [0, infinity]$
+  with $integral_X g thin d mu < infinity$
+  such that $|f_k| <= g$ a.e. for all $k$.
+  Then
+  $
+  lim_(k -> infinity) integral_X f_k thin d mu
+  = integral_X f thin d mu.
   $
 ]
 
