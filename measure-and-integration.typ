@@ -344,7 +344,7 @@ then $inter.big_(n = 1)^infinity A_n in cal(S)$.
   (1) Fix $a in RR$. Then we claim that
   $
   (f + g)^(-1)((a, infinity))
-  = union.big_(r in QQ) (f^(-1)((r, infinity)) inter g^(-1)(a - r, infinity)).
+  = union.big_(r in QQ) (f^(-1)((r, infinity)) inter g^(-1)((a - r, infinity))).
   $
   Clearly $"RHS" subset.eq "LHS"$ and conversely,
   if $x in "LHS"$, then
@@ -633,7 +633,283 @@ then $inter.big_(n = 1)^infinity A_n in cal(S)$.
   $|f_k (x) - f(x)| < 1 slash n < epsilon$.
 ]
 
-== Integration
+== Integration: Simple and Nonnegative Functions
+
+#definition[
+  Given a function $f : X -> RR$, define
+  $f^(plus.minus) : X -> RR$ by
+  $
+    f^+(x) = max(0, f(x)) quad "and" quad
+    f^-(x) = - min(0, f(x)).
+  $
+]
+
+#remark[
+  If $f : X -> RR$ is measurable, then so are
+  $f^(plus.minus)$
+  since the supremum or infimum of measurable functions
+  is again measurable.
+  Moreover, $f = f^+ - f^-$.
+]
+
+#definition[
+  A function $f : X -> RR$ on a measure space
+  $(X, cal(S), mu)$ is _simple_ if
+  $
+    f(x) = sum_(k = 1)^n a_k chi_(E_k)(x)
+  $
+  for some $E_k in cal(S)$ and $a_k in RR$.
+]
+
+#theorem[
+  Let $(X, cal(S), mu)$ be a measure space and
+  let $f : X -> RR$ be a measurable function.
+  Then there exists a sequence of simple functions
+  $f_k$ such that
+  - $f_k -> f$ pointwise,
+  - $|f_k (x)| <= |f(x)|$,
+  - $f_k -> f$ uniformly if $f$ is bounded.
+]
+
+#proof[
+  By writing $f = f^+ - f^-$, we may assume that
+  $f >= 0$. Then we can take
+  $
+  f_k
+  = sum_(n = 1)^(k^2) (inf_(x in [(n - 1) slash k, n slash k]) f(x))
+  chi_(f^(-1)([(n - 1) slash k, n slash k))),
+  $
+  where $f^(-1)([(n - 1) slash k, n slash k))$
+  is measurable since $f$ is.
+]
+
+#proposition[
+  Let $(X, cal(S), mu)$ be a measure space. Every
+  simple function $f = sum_(k = 1)^n a_k chi_(E_k)$
+  has a unique canonical decomposition
+  $f = sum_(k = 1)^m b_k chi_(A_k)$ where
+  the $b_k in RR$ are distinct and $A_k in cal(S)$
+  are disjoint.
+]
+
+#proof[
+  Split the $E_k$ into disjoint pieces and
+  combine sets with the same value.
+]
+
+#proposition[
+  Let $(X, cal(S), mu)$ be a measure space
+  and suppose that
+  $sum_(k = 1)^n a_k chi_(A_k) = sum_(j = 1)^m b_j chi_(B_j)$
+  for $a_k, b_j >= 0$ and $A_k, B_j in cal(S)$.
+  Then
+  $
+    sum_(k = 1)^n a_k mu(A_k)
+    = sum_(j = 1)^m b_j mu(B_j).
+  $
+]
+
+#proof[
+  We prove the result for
+  $n = m = 2$, the general case is similar. Write
+  the disjoint union
+  $
+    A_1 union A_2
+    = (A_1 without A_2) union (A_2 without A_1)
+    union (A_1 inter A_2),
+  $
+  so $a_1 chi_(A_1) + a_2 chi_(A_2) = a_1 chi_(A_1 without A_2) + a_2 chi_(A_2 without A_1) + (a_1 + a_2) chi_(A_1 inter A_2)$.
+  But we also have
+  $
+    a_1 mu(A_1) + a_2 mu(A_2)
+    = a_1 mu(A_1 without A_2)
+    + a_2 mu(A_2 without A_1)
+    + (a_1 + a_2) mu(A_1 inter A_2)
+  $
+  by the additivity of measure on disjoint sets, and
+  similarly for the $B_j$. Since the result is clear
+  for when the $A_k$ and $B_j$ are each disjoint,
+  we are done.
+]
+
+#definition[
+  Let $(X, cal(S), mu)$ be a measure space.
+  If $g = sum_(k = 1)^n a_k chi_(E_k)$
+  is a simple function, then the _integral_ of
+  $g$ (with respect to $mu$) is defined to be
+  $
+    I(g)
+    := sum_(k = 1)^n a_k mu(E_k).
+  $
+  The above proposition implies that
+  $I(g)$ is independent of the representation of $g$.
+]
+
+#definition[
+  Let $(X, cal(S), mu)$ be a measure space.
+  If $f : X -> [0, infinity]$ is a
+  measurable function,
+  then the _integral_ of $f$ (with respect to $mu$) is
+  $
+    integral_X f thin d mu
+    := sup_(0 <= g <= f \ g "simple") I(g).
+  $
+]
+
+#proposition[
+  Let $(X, cal(S), mu)$ be a measure space.
+  For
+  $0 <= f = sum_(k = 1)^n a_k chi_(E_k)$ simple,
+  $
+  integral_X f thin d mu = I(f).
+  $
+]
+
+#proof[
+  Since $0 <= f <= f$ is simple, we have
+  $I(f) <= integral_X f thin d mu$.
+  On the other hand,
+  let
+  $0 <= g = sum_(j = 1)^m b_j mu(A_j) <= f$
+  be another simple function. Since
+  $I(f)$ and $I(g)$ are independent of the
+  representation of $f$ and $g$, we may assume that
+  $
+    f = sum_(k = 1)^n a_k' chi_(C_k)
+    quad "and" quad
+    g = sum_(k = 1)^n b_k' chi_(C_k).
+  $
+  Now $g <= f$, so $b_k' <= a_k'$, from which it is
+  clear that $I(g) <= I(f)$. Taking the supremum
+  over all simple
+  $0 <= g <= f$,
+  we conclude that $integral_X f thin d mu <= I(f)$
+  as well.
+]
+
+#proposition[
+  Let $(X, cal(S), mu)$ be a measure space and $f, g : X -> [0, infinity]$ measurable functions.
+  If $f <= g$, then
+  $
+  integral_X f thin d mu <= integral_X g thin d mu.
+  $
+]
+
+#proof[
+  Every $0 <= h <= f$ simple also satisfies
+  $h <= g$.
+]
+
+#theorem("Monotone convergence")[
+  Let $(X, cal(S), mu)$ be a measure space
+  and $f_k : X -> [0, infinity]$ measurable.
+  Assume that $f_1 <= f_2 <= dots.c$ and
+  $f_k -> f$ pointwise. Then
+  $
+  integral_X f_k thin d mu
+  limits(stretch(->))_(k -> infinity)
+  integral_X f thin d mu.
+  $
+]
+
+#proof[
+  Note that $f$ is measurable as a limit
+  of measurable functions, and
+  $f >= f_k$. Hence
+  $
+  integral_X f thin d mu >= integral_X f_k thin d mu
+  $
+  for every $k >= 1$. Taking limits, we see that
+  $lim_(k -> infinity) integral_X f_k thin d mu <= integral_X f thin d mu$.
+
+  For the reverse inequality, consider any simple
+  function $0 <= g = sum_(k = 1)^n c_k chi_(A_k) <= f$.
+  Fix $0 < t < 1$, and define
+  $
+  E_k = {x in X : f_k (x) >= t g(x)} in cal(S).
+  $
+  Observe that the $E_k$ are increasing
+  and $union.big_(k = 1)^infinity E_k = X$
+  (since $f_k -> f >= g$ pointwise). Thus
+  $
+    f_k >= t sum_(j = 1)^n c_j chi_(A_j inter E_k),
+  $
+  and integrating this equation gives
+  (by monotonicity and the right-hand side being simple)
+  $
+  integral_X f_k thin d mu
+  >= t sum_(j = 1)^n c_j mu(A_j inter E_k).
+  $
+  Now the $A_j inter E_k$ are increasing sets with
+  $A_j = union.big_(k = 1)^infinity (A_j inter E_k)$,
+  so by continuity from below,
+  $
+  lim_(k -> infinity) integral_X f_k thin d mu
+  >= t sum_(j = 1)^infinity c_j mu(A_j)
+  = t integral_X g thin d mu.
+  $
+  Since $0 < t < 1$ was arbitrary, taking $t -> 1$
+  gives
+  $
+  lim_(k -> infinity) integral_X f_k thin d mu
+  >= integral_X g thin d mu.
+  $
+  Taking supremums over $0 <= g <= f$ simple then gives
+  $lim_(k -> infinity) integral_X f_k thin d mu >= integral_X f thin d mu$.
+]
+
+#theorem[
+  Let $(X, cal(S), mu)$ be a measure space and
+  $f, g : X -> [0, infinity]$ measurable. Then
+  $
+  integral_X (f + g) thin d mu
+  = integral_X f thin d mu + integral_X g thin d mu.
+  $
+]
+
+#proof[
+  The result holds for simple functions since
+  the integral is independent of the representation
+  of the simple function. Now approximate
+  by simple functions: Find
+  $
+  0 <= f_1 <= f_2 <= dots.c <= f
+  quad "and" quad
+  0 <= g_1 <= g_2 <= dots.c <= g
+  $
+  where $f_k, g_k$ are simple and
+  $f_k -> f$, $g_k -> g$ pointwise. Note that also
+  $f_k + g_k -> f + g$ pointwise and
+  $
+  0 <= f_1 + g_1 <= f_2 + g_2 <= dots.c <= f + g
+  $
+  with $f_k + g_k$ simple. By the result for simple
+  functions,
+  $
+  integral_X (f_k + g_k) thin d mu
+  = integral_X f_k thin d mu + integral_X g_k thin d mu
+  $
+  for every $k$, and so taking $k -> infinity$ gives
+  the result by the monotone convergence theorem.
+]
+
+== Integration: General Measurable Functions
+
+#definition[
+  Let $(X, cal(S), mu)$ be a measure space
+  and $f : X -> [-infinity, infinity]$ be
+  measurable. If at least
+  one of $integral_X f^+ thin d mu$ or
+  $integral_X f^- thin d mu$ is finite,
+  then we say that
+  $f$ is _integrable_ and define
+  $
+  integral_X f thin d mu
+  = integral_X f^+ thin d mu - integral_X f^- thin d mu.
+  $
+  If $integral_X |f| thin d mu < infinity$,
+  then we say that $f$ is _absolutely integrable_.
+]
 
 #pagebreak()
 
