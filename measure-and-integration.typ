@@ -645,11 +645,12 @@ then $inter.big_(n = 1)^infinity A_n in cal(S)$.
 ]
 
 #remark[
-  If $f : X -> RR$ is measurable, then so are
+  Note that $f = f^+ - f^-$ and
+  $|f| = f^+ + f^-$.
+  Moreover, if $f : X -> RR$ is measurable, then so are
   $f^(plus.minus)$
   since the supremum or infimum of measurable functions
   is again measurable.
-  Moreover, $f = f^+ - f^-$.
 ]
 
 #definition[
@@ -902,13 +903,193 @@ then $inter.big_(n = 1)^infinity A_n in cal(S)$.
   one of $integral_X f^+ thin d mu$ or
   $integral_X f^- thin d mu$ is finite,
   then we say that
-  $f$ is _integrable_ and define
+  $f$ _has an integral_ and define
   $
   integral_X f thin d mu
   = integral_X f^+ thin d mu - integral_X f^- thin d mu.
   $
   If $integral_X |f| thin d mu < infinity$,
-  then we say that $f$ is _absolutely integrable_.
+  then we say that $f$ is _(absolutely) integrable_.
+]
+
+#proposition[
+  Let $(X, cal(S), mu)$ be a measure space, and
+  $f : X -> [-infinity, infinity]$ a measurable
+  function that has an integral. Then for every
+  $c in RR$,
+  $
+  integral_X c f thin d mu
+  = c integral_X f thin d mu.
+  $
+]
+
+#proof[
+  For $f >= 0$ and $c >= 0$, this follows from the
+  definitions. For general $f$ with $c >= 0$,
+  we have $(c f)^(plus.minus)
+    = c f^(plus.minus)$,
+  so by definition (and the $f >= 0$ case),
+  $
+    integral_X c f thin d mu
+    = integral_X c f^+ thin d mu - integral_X c f^- thin d mu
+    = c integral_X f^+ thin d mu - c integral_X f^- thin d mu
+    = c integral_X f thin d mu.
+  $
+  If $c < 0$, then
+  instead $(c f)^(plus.minus) = (-c) f^(minus.plus)$,
+  and so again
+  $
+  integral_X c f thin d mu
+  = integral_X (-c) f^- thin d mu
+  - integral_X (-c) f^+ thin d mu
+  = -c integral_X f^- thin d mu
+  + c integral_X f^+ thin d mu
+  $
+  by applying the previous case with $-c > 0$.
+]
+
+#theorem[
+  Let $(X, cal(S), mu)$ be a measure space, and
+  $f, g : X -> [-infinity, infinity]$ integrable.
+  Then
+  $
+    integral_X (f + g) thin d mu
+    = integral_X f thin d mu + integral_X g thin d mu.
+  $
+]
+
+#proof[
+  Note that in general, $(f + g)^(plus.minus) != f^(plus.minus) + g^(plus.minus)$
+  (consider $f = -g = chi_([0, 1])$),
+  but we do have
+  $
+  (f + g)^+ - (f + g)^-
+  = f + g
+  = (f^+ - f^-) + (g^+ - g^-).
+  $
+  Thus $(f + g)^+ + f^- + g^- = (f + g)^- + f^+ + g^+ >= 0$,
+  and so
+  $
+  integral_X (f + g)^+ thin d mu
+  + integral_X f^- thin d mu
+  + integral_X g^- thin d mu
+  = integral_X (f + g)^- thin d mu
+  + integral_X f^+ thin d mu
+  + integral_X g^+ thin d mu.
+  $
+  Rearranging gives the desired equality,
+  noting that all the integrals are finite by
+  assumption.
+]
+
+#corollary[
+  Let $(X, cal(S), mu)$ be a measure space.
+  + If $f, g : X -> [-infinity, infinity]$
+    are measurable, $f <= g$, and $f, g$ have integrals, then
+    $
+    integral_X f thin d mu <= integral_X g thin d mu.
+    $
+  + If $f : X -> [-infinity, infinity]$ is measurable, then
+    $
+      abs(integral_X f thin d mu) <= integral_X |f| thin d mu.
+    $
+]
+
+#proof[
+  (2) By the triangle inequality, we have
+  $
+    abs(integral_X f thin d mu)
+    = abs(integral_X f^+ thin d mu - integral_X f^- thin d mu)
+    <= integral_X f^+ thin d mu + integral_X f^- thin d mu
+    = integral_X |f| thin d mu. #qedhere
+  $
+]
+
+#definition[
+  Let $(X, cal(S), mu)$ be a measure space.
+  For $E in cal(S)$ and $f : X -> [-infinity, infinity]$
+  measurable such that
+  $integral_X |f chi_E| thin d mu < infinity$,
+  define the _integral_ of $f$ over $E$ to be
+  $
+    integral_E f thin d mu := integral_X f chi_E thin d mu.
+  $
+]
+
+#remark[
+  Since $abs(f) chi_E <= (sup_E abs(f)) chi_E$,
+  it follows from the definition that
+  $
+    abs(integral_E f thin d mu)
+    <= sup_E abs(f) dot.c mu(E).
+  $
+]
+
+#theorem("Bounded convergence")[
+  Let $(X, cal(S), mu)$ be a measure space
+  with $mu(X) < infinity$. Suppose
+  $f_k : X -> RR$ are measurable with
+  $f_k -> f$ pointwise and
+  $|f_k| <= C$ for all $k >= 1$. Then
+  $
+    integral_X f_k thin d mu
+    limits(stretch(->))_(k -> infinity) integral_X f thin d mu.
+  $
+]
+
+#proof[
+  Fix $epsilon > 0$. By Egorov's theorem,
+  we can find $E in cal(S)$ such that
+  $mu(X without E) < epsilon slash 4 C$
+  and $f_k -> f$ uniformly on $E$. Then
+  there exists $N$ such that
+  $
+    sup_E abs(f_k - f) <= epsilon / (2 mu(E))
+  $
+  for all $k >= N$, so we can estimate
+  $
+    integral_X abs(f - f_k) thin d mu
+    &= integral_(X without E) |f - f_k| thin d mu
+    + integral_E |f - f_k| thin d mu \
+    &<= 2 C mu(X without E) + sup_E abs(f_k - f) dot.c mu(E)
+    < epsilon / 2 + epsilon / 2 = epsilon.
+  $
+  So $lim_(k -> infinity) integral_X abs(f - f_k) thin d mu -> 0$, and
+  since $abs(integral_X (f - f_k) thin d mu) <= integral_X abs(f - f_k) thin d mu$, we are done.
+]
+
+#lemma("Fatou")[
+  Let $(X, cal(S), mu)$ be a measure space,
+  $f_n : X -> [0, infinity]$ measurable. Then
+  $
+  integral_X liminf_(n -> infinity) f_n thin d mu
+  <= liminf_(n -> infinity) integral_X f_n thin d mu.
+  $
+]
+
+#proof[
+  Consider $g_k (x) := inf_(j >= k) f_j (x) >= 0$,
+  which are measurable and increasing.
+  Also, $g_k <= f_j$ for all $j >= k$, so
+  we have
+  $
+  integral_X g_k thin d mu
+  <= integral_X f_j thin d mu, quad j >= k.
+  $
+  Taking the limit inferior as
+  $j -> infinity$, we get
+  $
+  integral_X g_k thin d mu
+  <= liminf_(j -> infinity) integral_X f_j thin d mu.
+  $
+  Now taking $k -> infinity$,
+  by the monotone convergence theorem we get
+  $
+  liminf_(j -> infinity) integral_X f_j thin d mu
+  >= lim_(k -> infinity) integral_X g_k thin d mu
+  = integral_X lim_(k -> infinity) g_k thin d mu
+  = integral_X liminf_(k -> infinity) f_k thin d mu. #qedhere
+  $
 ]
 
 #pagebreak()
