@@ -687,7 +687,7 @@ then $inter.big_(n = 1)^infinity A_n in cal(S)$.
 #proposition[
   Let $(X, cal(S), mu)$ be a measure space. Every
   simple function $f = sum_(k = 1)^n a_k chi_(E_k)$
-  has a unique canonical decomposition
+  has a unique _canonical decomposition_
   $f = sum_(k = 1)^m b_k chi_(A_k)$ where
   the $b_k in RR$ are distinct and $A_k in cal(S)$
   are disjoint.
@@ -1124,6 +1124,171 @@ then $inter.big_(n = 1)^infinity A_n in cal(S)$.
   lim_(k -> infinity) integral_X f_k thin d mu
   = integral_X f thin d mu.
   $
+]
+
+#proof[
+  Consider $g + f_k >= 0$. Since
+  $f_k -> f$, by Fatou's lemma we have
+  $
+    integral_X (g + f) thin d mu
+    &= integral_X liminf_(k -> infinity) (g + f_k) thin d mu \
+    &<= liminf_(k -> infinity) integral_X (g + f_k) thin d mu
+    = integral_X g thin d mu
+    + liminf_(k -> infinity) integral_X f_k thin d mu.
+  $
+  Since $integral_X g thin d mu < infinity$,
+  we can subtract it from both sides to get
+  $
+  integral_X f thin d mu <= liminf_(k -> infinity) integral_X f_k thin d mu.
+  $
+  The same argument applied to $g - f_k >= 0$
+  gives
+  $
+  integral_X (g - f) thin d mu
+  = integral_X g thin d mu + liminf_(k -> infinity) integral_X (-f_k) thin d mu.
+  $
+  Using $inf(-A) = - sup A$ and
+  canceling $integral_X g thin  d mu$
+  from both sides, we get
+  $
+  -integral_X f thin d mu <= 
+  - limsup_(k -> infinity) integral_X f_k thin d mu,
+  $
+  so $integral_X f thin d mu >= limsup_(k -> infinity) integral_X f_k thin d mu$.
+  Thus the limit exists and equals
+  $integral_X f thin d mu$.
+]
+
+#example[
+  Does
+  $
+    lim_(n -> infinity) integral_RR (n sin (x slash n)) / (x(1 + x^2)) thin d x
+  $
+  exist? Let $f_n (x) = n sin(x slash n) slash (x (1 + x^2))$.
+  Note that
+  $abs(sin(u) slash u) <= 1$, so
+  $|f_n (x)| <= g(x) := 1 slash (1 + x^2)$.
+  Note that $g$ is integrable, and
+  $
+    lim_(n -> infinity) f_n (x)
+    = 1 / (1 + x^2) lim_(n -> infinity) (sin(x slash n)) / (x slash n)
+    = 1 / (1 + x^2),
+  $
+  so by the dominated convergence theorem
+  $
+  lim_(n -> infinity) integral_RR f_n thin d x
+  = integral_RR 1 / (1 + x^2) thin d x = pi.
+  $
+]
+
+#proposition[
+  Let $(X, cal(S), mu)$ be a measure space,
+  and $f : X -> [-infinity, infinity]$ measurable
+  with $integral_X abs(f) thin d mu < infinity$.
+  Then for every $epsilon > 0$, there exists
+  $delta > 0$ such that if $mu(E) < delta$, then
+  $
+  integral_E abs(f) thin d mu < epsilon.
+  $
+]
+
+#proof[
+  Find simple $g = sum_(k = 1)^n a_k chi_(A_k)$
+  (with $A_k$ disjoint) such that
+  $0 <= g <= abs(f)$ and
+  $
+    integral_X abs(f) thin d mu
+    - integral_X g thin d mu < epsilon / 2.
+  $
+  Choose $delta > 0$ such that
+  $max_k abs(a_k) dot.c delta < epsilon slash 2$.
+  Then for any $E in cal(S)$
+  with $mu(E) < delta$,
+  $
+    integral_E abs(f) thin d mu
+    &= integral_E g thin d mu
+    + integral_E (abs(f) - g) thin d mu \
+    &<= sup_E g dot.c mu(E) + integral_X (abs(f) - g) thin d mu
+    < epsilon / 2 + epsilon / 2 = epsilon,
+  $
+  noting that $sup_E g <= max_k abs(a_k)$.
+]
+
+#proposition[
+  Let $(X, cal(S), mu)$ be a measure space,
+  and $f : X -> [-infinity, infinity]$ measurable
+  with $integral_X abs(f) thin d mu < infinity$.
+  Then for every $epsilon > 0$, there exists
+  $E in cal(S)$ such that $mu(E) < infinity$ and
+  $
+    integral_(X without E) abs(f) thin d mu < epsilon.
+  $
+]
+
+#proof[
+  Similar as above, noting that a simple
+  function $g$ with $integral_X |g| thin d mu < infinity$
+  must be supported on a set with
+  finite measure, and we can take this set to be
+  $E$.
+]
+
+== $cal(L)^1(X, d mu)$ and Approximation
+
+#definition[
+  Let $(X, cal(S), mu)$ be a measure space.
+  Define
+  $
+    cal(L)^1(X, d mu)
+    := { f : X -> [-infinity, infinity] "measurable" : integral_X abs(f) thin d mu < infinity}.
+  $
+  The quantity $norm(f)_1 := integral_X abs(f) thin d mu$
+  is called the _$L^1$-norm_ of $f$.
+]
+
+#example[
+  + Simple functions
+    $g = sum_(k = 1)^n a_k chi_(A_k)$
+    with $mu(A_k) < infinity$ are in $cal(L)^1(X, d mu)$.
+  + Let $mu$ be the counting measure on $ZZ$. Then
+    $
+    ell^1(ZZ)
+    := cal(L)^1(ZZ, d mu)
+    = { {a_k}_(k in ZZ) subset.eq RR : sum_(k in ZZ) |a_k| < infinity }.
+    $
+]
+
+#proposition[
+  Let $(X, cal(S), mu)$ be a measure space, and
+  $f, g : [-infinity, infinity]$ measurable. Then
+  + $norm(f)_1 = 0$ if and only if $f = 0$ a.e.,
+  + $norm(c f)_1 = abs(c) norm(f)_1$ for all $c in RR$,
+  + $norm(f + g)_1 <= norm(f)_1 + norm(g)_1$.
+]
+
+#theorem[
+  Let $(X, cal(S), mu)$ be a measure space
+  and $f in cal(L)^1(X, d mu)$. Then for every
+  $epsilon > 0$, there exists a simple
+  function $g$ such that $norm(f - g)_1 < epsilon$.
+]
+
+#proof[
+  Write $f = f^+ - f^-$ and choose
+  simple $g^(plus.minus)$ such that $0 <= g^(plus.minus) <= f^(plus.minus)$
+  and
+  $
+    integral_X (f^(plus.minus) - g^(plus.minus)) thin d mu
+    < epsilon / 2.
+  $
+  Set $g = g^+ - g^-$, then
+  $
+  integral_X abs(f - g) thin d mu
+  &= integral_X abs((f^+ - g^+) - (f^- - g^-)) thin d mu \
+  &<= integral_X (f^+ - g^+) thin d mu + integral_X (f^- - g^-) thin d mu
+  < epsilon / 2 + epsilon / 2 = epsilon,
+  $
+  which is the desired claim.
 ]
 
 #pagebreak()
