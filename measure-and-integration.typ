@@ -1428,7 +1428,7 @@ then $inter.big_(n = 1)^infinity A_n in cal(S)$.
 ]
 
 #corollary[
-  The set $RR$ is uncountable, in fact
+  The set $RR$ is uncountable. In fact,
   $[a, b] subset.eq RR$ is uncountable for any $a < b$.
 ]
 
