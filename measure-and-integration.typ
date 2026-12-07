@@ -1687,7 +1687,7 @@ then $inter.big_(n = 1)^infinity A_n in cal(S)$.
   by Step 1). Then
   $RR without B_k in cal(L)$ by the
   finite measure case,
-  hence $RR without B = inter.big_(k = 1)^infinity (RR without B_k) in cal(L)$
+  hence $RR without B = RR without union.big_(k = 1)^infinity B_k = inter.big_(k = 1)^infinity (RR without B_k) in cal(L)$
   by Step 1.
 ]
 
