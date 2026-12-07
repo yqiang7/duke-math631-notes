@@ -888,7 +888,9 @@ then $inter.big_(n = 1)^infinity A_n in cal(S)$.
 #proof[
   The result holds for simple functions since
   the integral is independent of the representation
-  of the simple function. Now approximate
+  of the simple function (so we may have $f$ and $g$
+  defined using the same sets). For general
+  $f, g$, we approximate
   by simple functions: Find
   $
   0 <= f_1 <= f_2 <= dots.c <= f
@@ -927,6 +929,33 @@ then $inter.big_(n = 1)^infinity A_n in cal(S)$.
   $
   If $integral_X |f| thin d mu < infinity$,
   then we say that $f$ is _(absolutely) integrable_.
+]
+
+#proposition[
+  Let $(X, cal(S), mu)$ be a measure space.
+  + If $f, g : X -> [-infinity, infinity]$
+    are measurable, $f <= g$, and $f, g$ have integrals, then
+    $
+    integral_X f thin d mu <= integral_X g thin d mu.
+    $
+  + If $f : X -> [-infinity, infinity]$ is measurable, then
+    $
+      abs(integral_X f thin d mu) <= integral_X |f| thin d mu.
+    $
+]
+
+#proof[
+  (1) We have
+  $0 <= f^+ <= g^+$ and $f^- >= g^- >= 0$, then apply the
+  nonnegative case to each.
+  
+  (2) By the triangle inequality, we have
+  $
+    abs(integral_X f thin d mu)
+    = abs(integral_X f^+ thin d mu - integral_X f^- thin d mu)
+    <= integral_X f^+ thin d mu + integral_X f^- thin d mu
+    = integral_X |f| thin d mu. #qedhere
+  $
 ]
 
 #proposition[
@@ -986,42 +1015,19 @@ then $inter.big_(n = 1)^infinity A_n in cal(S)$.
   = f + g
   = (f^+ - f^-) + (g^+ - g^-).
   $
-  Thus $(f + g)^+ + f^- + g^- = (f + g)^- + f^+ + g^+ >= 0$,
-  and so
+  Thus $(f + g)^+ + f^- + g^- = (f + g)^- + f^+ + g^+$
+  with each term nonnegative, so
   $
   integral_X (f + g)^+ thin d mu
   + integral_X f^- thin d mu
   + integral_X g^- thin d mu
   = integral_X (f + g)^- thin d mu
   + integral_X f^+ thin d mu
-  + integral_X g^+ thin d mu.
+  + integral_X g^+ thin d mu
   $
-  Rearranging gives the desired equality,
-  noting that all the integrals are finite by
-  assumption.
-]
-
-#corollary[
-  Let $(X, cal(S), mu)$ be a measure space.
-  + If $f, g : X -> [-infinity, infinity]$
-    are measurable, $f <= g$, and $f, g$ have integrals, then
-    $
-    integral_X f thin d mu <= integral_X g thin d mu.
-    $
-  + If $f : X -> [-infinity, infinity]$ is measurable, then
-    $
-      abs(integral_X f thin d mu) <= integral_X |f| thin d mu.
-    $
-]
-
-#proof[
-  (2) By the triangle inequality, we have
-  $
-    abs(integral_X f thin d mu)
-    = abs(integral_X f^+ thin d mu - integral_X f^- thin d mu)
-    <= integral_X f^+ thin d mu + integral_X f^- thin d mu
-    = integral_X |f| thin d mu. #qedhere
-  $
+  by the nonnegative case.
+  Rearranging gives the desired equality
+  (all the integrals are finite).
 ]
 
 #definition[
@@ -1191,7 +1197,7 @@ then $inter.big_(n = 1)^infinity A_n in cal(S)$.
     = 1 / (1 + x^2) lim_(n -> infinity) (sin(x slash n)) / (x slash n)
     = 1 / (1 + x^2),
   $
-  so by the dominated convergence theorem
+  so by the dominated convergence theorem,
   $
   lim_(n -> infinity) integral_RR f_n thin d x
   = integral_RR 1 / (1 + x^2) thin d x = pi.
@@ -1681,7 +1687,7 @@ then $inter.big_(n = 1)^infinity A_n in cal(S)$.
   by Step 1). Then
   $RR without B_k in cal(L)$ by the
   finite measure case,
-  hence $RR without B = union.big_(k = 1)^infinity (RR without B_k) in cal(L)$
+  hence $RR without B = inter.big_(k = 1)^infinity (RR without B_k) in cal(L)$
   by Step 1.
 ]
 
