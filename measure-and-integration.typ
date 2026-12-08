@@ -2856,8 +2856,8 @@ then $inter.big_(n = 1)^infinity A_n in cal(S)$.
 ]
 
 #proof[
-  This follows since $RR^n$ is second countable,
-  so it has a countable basis by open cubes.
+  This follows since $RR^n$ is second countable
+  and has a basis by open cubes.
 ]
 
 #theorem[
