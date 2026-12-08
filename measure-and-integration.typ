@@ -2900,8 +2900,8 @@ then $inter.big_(n = 1)^infinity A_n in cal(S)$.
 
 #definition[
   The _Lebesgue measure_ on $(RR^n, cal(B)_n)$
-  for $n >= 2$ is
-  $lambda_n = lambda times lambda_(n - 1)$, i.e.
+  is $lambda_n = lambda times lambda_(n - 1)$
+  (with $lambda_1 = lambda$), i.e.
   $
     lambda_n (E)
     = integral_RR lambda_(n - 1)([E]_x) thin d lambda
