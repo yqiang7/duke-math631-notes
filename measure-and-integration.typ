@@ -81,6 +81,8 @@
   padding: (top: 0.0em, bottom: 0.0em),
   breakable: true).with(numbering: none)
 
+#let esssup = math.op($upright("ess") thin upright("sup")$, limits: true)
+
 #align(center, text(17pt)[
   *Math 631: Measure and Integration*
 ])
@@ -1859,7 +1861,7 @@ then $inter.big_(n = 1)^infinity A_n in cal(S)$.
   and let $f in cal(L)^1(X, d mu)$. Then
   for every $c > 0$, we have
   $
-    mu({x in RR : f(x) > c})
+    mu({x in X : f(x) > c})
     <= norm(f)_1 / c.
   $
 ]
@@ -2814,7 +2816,7 @@ then $inter.big_(n = 1)^infinity A_n in cal(S)$.
   $
     (mu times lambda)(cal(U)_f)
     = integral_X f thin d mu
-    = integral_0^infinity mu({x in RR : f(x) > t}) thin d lambda(t).
+    = integral_0^infinity mu({x in X : f(x) > t}) thin d lambda(t).
   $
 ]
 
@@ -3005,13 +3007,365 @@ then $inter.big_(n = 1)^infinity A_n in cal(S)$.
 ]
 
 
-// #pagebreak()
-// = $L^p$ Spaces and Hilbert Spaces
-//
-// == Construction of $L^p$ Spaces
-//
-// == Completeness
-//
+#pagebreak()
+= $L^p$ Spaces and Hilbert Spaces
+
+== Construction of $L^p$ Spaces
+
+#definition[
+  Let $FF = RR$ or $CC$.
+  Let $(X, cal(S), mu)$ be a measure space, and let
+  $f : X -> FF$ be a measurable function.
+  For $0 < p < infinity$, define
+  $
+    norm(f)_p
+    := (integral_X abs(f)^p thin d mu)^(1 slash p),
+  $
+  and define $norm(f)_infinity = esssup_X |f|$, where
+  $
+  esssup_X f
+  = inf{c in RR : mu({x in X : f(x) > c}) = 0}.
+  $
+  For $0 < p <= infinity$, we call $norm(f)_p$
+  the _$L^p$-norm_ of $f$, and define
+  $
+    cal(L)^p (X, d mu)
+    := {f : X -> FF "measurable" : norm(f)_p < infinity}.
+  $
+  If $X = RR^n$ with $mu = lambda_n$,
+  then we denote $cal(L)^p (RR^n) = cal(L)^p (RR^n, lambda_n)$,
+  and if $X = ZZ^+$ with $mu$ the counting measure, then
+  we denote $ell^p (ZZ^+) = cal(L)^p (ZZ^+, d mu)$.
+]
+
+#remark[
+  Note the following:
+  + If $X = RR$ with $mu$ the Lebesgue measure, then
+    $norm(dot.c)_p$ is not a norm on
+    $cal(L)^p (RR)$, since $norm(f)_p = 0$
+    only implies $f = 0$ a.e.
+  + If $0 < p < 1$, the triangle inequality does not hold:
+    Take
+    $
+      f = chi_([0, 1]) quad "and" quad g = chi_([1, 2])
+    $
+    on $RR$ with the Lebesgue measure. Then
+    $norm(f)_p = norm(g)_p = 1$, but
+    $
+      norm(f + g)_p
+      = (integral_0^2 1^p thin d x)^(1 slash p)
+      = 2^(1 slash p)
+      > 2 = norm(f)_p + norm(g)_p.
+    $
+]
+
+#proposition[
+  Let $(X, cal(S), mu)$ be a measure space, and
+  $f, g : X -> FF$ measurable.
+  For $0 < p < infinity$,
+  we have $norm(alpha f)_p = abs(alpha) norm(f)_p$
+  for any $alpha in FF$, and
+  $
+    norm(f + g)_p^p
+    <= 2^p \(norm(f)_p^p + norm(g)_p^p\).
+  $
+]
+
+#proof[
+  It is immediate that $norm(alpha f)_p = abs(alpha) norm(f)_p$.
+  For the second statement, note that
+  $
+    (|f(x)| + |g(x)|)^p
+    <= (2 max(|f(x)|, |g(x)|))^p
+    <= 2^p (|f(x)|^p + |g(x)|^p),
+  $
+  and integrating this inequality gives
+  $norm(f + g)_p^p <= 2^p \(norm(f)_p^p + norm(g)_p^p\)$.
+]
+
+#corollary[
+  Let $(X, cal(S), mu)$ be a measure space
+  and $0 < p < infinity$. Then
+  $cal(L)^p (X, d mu)$ is a vector space (under
+  the usual pointwise addition and scalar multiplication).
+]
+
+#definition[
+  If $1 <= p < infinity$, the _H\u{f6}lder dual exponent_
+  $p'$ to $p$ is defined by
+  $
+    1 / p + 1 / (p') = 1,
+  $
+  i.e. $p'$ is given by $p' = p slash (p - 1)$.
+]
+
+#proposition("Young's inequality")[
+  Suppose $a, b > 0$ and $1 < p < infinity$. Then
+  $
+    a^p / p + b^(p') / (p') >= a b.
+  $
+]
+
+#proof[
+  Consider the function
+  $
+    f(a) = a^p / p + b^(p') / b - a b,
+  $
+  with $f'(a) = a^(p - 1) - b$.
+  Then $f'(a) = 0 = 0$ if $a = b^(1 slash (p - 1))$,
+  with $f$ decreasing on $\[0, b^(1 slash (p - 1))\)$
+  and increasing on $\(b^(1 slash (p - 1)), infinity\)$. So $b^(1 slash (p - 1))$
+  is a minimum, and
+  $
+    f\(b^(1 slash (p - 1))\)
+    = b^(p slash (p - 1)) / p + b^(p') / (p') - b^(1 slash (p - 1)) dot.c b
+    = b^(p') - b^(p') = 0
+  $
+  (using $p slash (p - 1) = p'$ and
+  $1 slash p + 1 slash p' = 1$).
+  Thus $f >= 0$ everywhere on $[0, infinity)$.
+]
+
+#theorem("H\u{f6}lder's inequality")[
+  Suppose $(X, cal(S), mu)$ is a measure space, and
+  let $1 <= p <= infinity$.
+  For $f, g : X -> FF$ measurable, we have
+  $
+    norm(f g)_1 <= norm(f)_p norm(g)_(p').
+  $
+  (The $p = 2$ case is called the _Cauchy-Schwarz inequality_.)
+]
+
+#proof[
+  One can check the $p = 1, infinity$ case separately.
+  The inequality is clear if $norm(f)_p = 0$ or
+  $norm(g)_(p') = 0$, so we may assume without loss
+  of generality that $norm(f)_p = norm(g)_(p') = 1$
+  (divide by the norm and pull out scalars).
+  Then for $1 < p < infinity$, by Young's inequality,
+  $
+    integral_X abs(f(x)) abs(g(x)) thin d mu
+    <= integral_X ((|f(x)|^p) / p + (|g(x)|^(p')) / (p')) thin d mu
+    <= norm(f)_p^p / p + norm(g)_(p')^(p') / p'
+    = 1 / p + 1 / p' = 1. #qedhere
+  $
+]
+
+#corollary[
+  Suppose $(X, cal(S), mu)$ is a measure space
+  with $mu(X) < infinity$. Then
+  $
+    cal(L)^(p_2)(X, d mu) subset.eq cal(L)^(p_1)(X, d mu), quad p_1 <= p_2.
+  $
+]
+
+#proof[
+  Suppose $f in cal(L)^(p_2) (X, d mu)$.
+  Then by H\u{f6}lder's inequality,
+  $
+    integral_X (|f|^(p_1) dot.c 1) thin d mu
+    <= (integral_X (|f|^(p_1))^(p_2 slash p_1) thin d mu)^(p_1 slash p_2) (integral_X 1^q thin d mu)^(1 slash q)
+    = norm(f)_(p_2)^(p_1) mu(X)^(1 slash q) < infinity,
+  $
+  where $q$ is the H\u{f6}lder dual
+  to $p_2 slash p_1 >= 1$.
+]
+
+#remark[
+  If $mu(X) = infinity$, this inclusion is
+  in general not true.
+  For $(RR, cal(B), lambda)$, we have
+  $
+    1 / (1 + |x|) in cal(L)^2(RR) without cal(L)^1(RR).
+  $
+  The inclusion may also fail if $p_1 > p_2$,
+  for example
+  $
+    1 / sqrt(x) chi_((0, 1)) in cal(L)^1([0, 1]) without cal(L)^2([0, 1]).
+  $
+  However, on $ZZ^+$ with the counting measure, we
+  actually have $ell^(p_1)(ZZ) subset.eq ell^(p_2)(ZZ)$
+  for $p_1 <= p_2$.
+]
+
+#theorem([Variational characterization of $norm(dot.c)_p$])[
+  Let $(X, cal(S), mu)$ be a measure space
+  and $1 <= p < infinity$. For $f : X -> FF$ measurable,
+  we have
+  $
+    norm(f)_p
+    = sup_(norm(h)_(p') = 1) integral_X f h thin d mu.
+  $
+]
+
+#proof[
+  The direction $>=$ is immediate by H\u{f6}lder's
+  inequality, so it suffices to find some $h$
+  giving equality. For $p != 1$ (one can check the
+  $p = 1$ case separately), consider
+  $h = c overline(f) abs(f)^(p - 2)$, then
+  $
+    norm(h)_(p')
+    = c (integral_X (abs(f)^(p - 1))^(p slash (p - 1)) thin d mu)^((p - 1) slash p)
+    = norm(f)_p^(p - 1).
+  $
+  Taking $c = norm(f)_p^(1 - p)$, we get
+  $norm(h)_(p') = 1$, and
+  $
+    integral f h thin d mu
+    = norm(f)_p^(1 - p) integral_X abs(f)^p thin d mu
+    = norm(f)_p. #qedhere
+  $
+]
+
+#remark[
+  The variational characterization fails for $p = infinity$ in general:
+  If $X$ has a point of infinite mass, then
+  all $h in cal(L)^1(X, d mu)$
+  must vanish there
+  (but it holds when $mu$ is $sigma$-finite).
+]
+
+#theorem("Minkowski's inequality")[
+  Let $(X, cal(S), mu)$ be a measure space
+  For $1 <= p <= infinity$ and
+  $f, g : X -> FF$ measurable, we have
+  $
+    norm(f + g)_p
+    <= norm(f)_p + norm(g)_p
+  $
+]
+
+#proof[
+  One can check the $p = 1, infinity$ case
+  separately.
+  For $1 < p < infinity$, we have
+  $
+    norm(f + g)_p
+    &= sup_(norm(h)_(p') = 1) integral_X (f + g) h thin d mu \
+    &<= sup_(norm(h)_(p') = 1) integral_X f h thin d mu
+    + sup_(norm(h)_(p') = 1) integral_X g h thin d mu
+    = norm(f)_p + norm(g)_p
+  $
+  by the variational characterization
+  (and linearity of the integral).
+]
+
+#definition[
+  Let $(X, cal(S), mu)$ be a measure space, and define
+  (the vector space)
+  $
+    cal(Z)(X, d mu)
+    := { f : X -> FF "measurable" : f = 0 "a.e."}.
+  $
+  Observe that $cal(Z)(X, d mu) subset.eq cal(L)^p (X, d mu)$
+  is a subspace
+  for all $0 < p <= infinity$, so we can define
+  $
+    L^p (X, d mu) = cal(L)^p (X, d mu) slash cal(Z)^p (X, d mu).
+  $
+]
+
+#theorem[
+  Let $(X, cal(S), mu)$ be a measure space.
+  Then $L^p (X, d mu)$ is a normed vector
+  space (with norm $norm(dot.c)_p$) for all
+  $1 <= p <= infinity$.
+]
+
+== Completeness and Convergence
+
+#definition[
+  A metric space $(X, d)$ is _complete_
+  if every Cauchy sequence in $X$ converges to a
+  limit in $X$. A complete normed vector space
+  is called a _Banach space_.
+]
+
+#example[
+  The space $C[0, 1]$ with $norm(dot.c)_1$ is
+  not complete: Consider
+  $
+    f_n (x) :=
+    cases(
+      0 quad & "if" 0 <= x <= 1 slash 2\,,
+      n(x - 1 slash 2) quad & "if" 1 slash 2 <= x <= 1 slash 2 + 1 slash n\,,
+      1 quad & "if" 1 slash 2 + 1 slash n <= x <= 1.
+    )
+  $
+  Then $||f_n - f_m||_1 <= 1 slash n + 1 slash m$,
+  so $\{f_n\}_(n = 1)^infinity$ is Cauchy,
+  but $f_n -> chi_((1 slash 2, 1]) in.not C[0, 1]$.
+]
+
+#theorem[
+  Let $(X, cal(S), mu)$ be a measure space. Then
+  $L^p (X, d mu)$ is a Banach space for all $1 <= p <= infinity$.
+]
+
+#proof[
+  Let $f_k in L^p (X, d mu)$ be a Cauchy sequence.
+
+  Step 1. Observe that it suffices to find
+  $f in L^p (X, d mu)$ with $||f - f_(k_n)||_p -> 0$
+  as $n -> infinity$ for some
+  subsequence $\{f_(k_n)\}_(n = 1)^infinity$, then
+  we can bound
+  $
+    ||f - f_j||_p <= ||f - f_(k_n)||_p + ||f_j - f_(k_n)||_p,
+  $
+  so that $||f - f_j||_p -> 0$ as $j -> infinity$ as well.
+
+  Step 2. By the Cauchy assumption, we can
+  find a subsequence $f_(k_n)$ with $f_0 = 0$ and
+  $
+    ||f_(k_n) - f_(k_(n - 1))||_p
+    < 2^(-n + 1), quad n >= 2
+  $
+  (choose $f_(k_n)$ such that $||f_(k_n) - f_j||_p < 2^(-n)$ for all $j > n$ and then induct).
+  By Step 1, we may just replace $\{f_n\}_(n = 1)^infinity$ with the subsequence $\{f_(k_n)\}_(n = 1)^infinity$.
+
+  Step 3. Consider $g_m (x) = sum_(n = 1)^m |f_n (x) - f_(n - 1) (x)|$.
+  The $g_m >= 0$ are increasing, and
+  $
+    ||g_m||_p
+    <= sum_(n = 1)^m ||f_n - f_(n - 1)||_p
+    <= sum_(n = 1)^infinity ||f_n - f_(n - 1)||_p
+    <= 2.
+  $
+  As $m -> infinity$, we have
+  $g_m (x) -> g(x)$, and
+  $||g||_p <= 2$ by the monotone convergence theorem.
+
+  Step 4. Define $f(x) = sum_(n = 1)^infinity (f_n (x) - f_(n - 1)(x))$.
+  Since $g in L^p (X, d mu)$,
+  this series converges to a finite limit a.e., and
+  $|f(x)| <= g(x)$, so $f in L^p (X, d mu)$.
+
+  Step 5. Fix $epsilon > 0$, and find $N$ such that
+  $||f_j - f_k||_p < epsilon$ for all $j, k >= N$.
+  Then by Fatou's lemma,
+  $
+    ||f - f_k||_p^p
+    = integral_X |f - f_k|^p thin d mu
+    <= liminf_(j -> infinity) integral_X |f_j - f_k|^p thin d mu
+    <= epsilon^p
+  $
+  for all $k >= N$ (note
+  that $f_j = sum_(n = 1)^j (f_n - f_(n - 1)) -> f$ pointwise),
+  so $||f - f_k||_p -> 0$.
+]
+
+#definition[
+  Let $(X, cal(S), mu)$ be a measure space, and
+  let $f_k : X -> FF$ measurable. We say that
+  $f_k -> f$ _in measure_, if for every $epsilon > 0$,
+  $
+    mu({|f - f_k| >= epsilon})
+    limits(stretch(->))_(k -> infinity) 0.
+  $
+]
+
 // == Duality
 //
 // == Orthogonality in Hilbert Spaces
