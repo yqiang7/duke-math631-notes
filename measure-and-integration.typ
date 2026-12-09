@@ -3253,7 +3253,6 @@ then $inter.big_(n = 1)^infinity A_n in cal(S)$.
 
 #definition[
   Let $(X, cal(S), mu)$ be a measure space, and define
-  (the vector space)
   $
     cal(Z)(X, d mu)
     := { f : X -> FF "measurable" : f = 0 "a.e."}.
@@ -3262,7 +3261,7 @@ then $inter.big_(n = 1)^infinity A_n in cal(S)$.
   is a subspace
   for all $0 < p <= infinity$, so we can define
   $
-    L^p (X, d mu) = cal(L)^p (X, d mu) slash cal(Z)^p (X, d mu).
+    L^p (X, d mu) := cal(L)^p (X, d mu) slash cal(Z)^p (X, d mu).
   $
 ]
 
@@ -3535,8 +3534,8 @@ then $inter.big_(n = 1)^infinity A_n in cal(S)$.
   $f in V$ with $||f|| = 1$,
   $
     |phi(f)|
-    <= sup_k ||phi_k||_("op")""norm(f)
-    <= sup_k ||phi_k||_("op").
+    <= sup_k thin ||phi_k||_("op")""norm(f)
+    <= sup_k thin ||phi_k||_("op").
   $
   Taking the supremum over all such $f$, we
   see that $||phi||_("op") <= sup_k ||phi_k||_("op") < infinity$. 
