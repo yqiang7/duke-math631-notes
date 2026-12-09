@@ -66,8 +66,8 @@
 #pagebreak()
 #include("04-lp-hilbert-spaces.typ")
 
-// #pagebreak()
-// #include("05-real-complex-measures.typ")
+#pagebreak()
+#include("05-real-complex-measures.typ")
 
 // #pagebreak()
 // = Fourier Analysis

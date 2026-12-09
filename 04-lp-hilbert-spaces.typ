@@ -969,3 +969,44 @@
     phi(f) = chevron.l f, h chevron.r, quad f in V.
   $
 ]
+
+#proof[
+  Assume without loss of generality that $phi != 0$
+  (for $phi = 0$, we can take $h = 0$, and this is
+  the only option since we would need
+  $0 = phi(h) = chevron.l h, h chevron.r = ||h||^2$). Note
+  that $ker phi$ is a closed subspace of $V$, and
+  $ker phi != V$ since $phi != 0$. Thus
+  $(ker phi)^perp != {0}$, so we can choose some
+  $g in (ker phi)^perp$ with $||g|| = 1$. Define
+  $h = overline(phi(g)) g$, with
+  $
+    phi(h) = overline(phi(g)) phi(g)
+    = |phi(g)|^2
+    = norm(h)^2.
+  $
+  For any $f in V$, we can write
+  $
+    f = (f - phi(f) / (||h||^2) h) +  phi(f) / (||h||^2) h,
+  $
+  where $f - (phi(f) slash norm(h)^2) h in ker phi$
+  (apply $phi$ and use $phi(h) = norm(h)^2$).
+  Since $h perp ker phi$, we get
+  $
+    chevron.l f, h chevron.r
+    = 0 + 
+    phi(f) / (norm(h)^2) chevron.l h, h chevron.r
+    = phi(f).
+  $
+  Finally, for uniqueness, if
+  $phi(f) = chevron.l f, h_1 chevron.r = chevron.l f, h_2 chevron.r$
+  for all $f in V$, then
+  $
+    chevron.l h_1 - h_2, h_1 - h_2 chevron.r
+    = chevron.l h_1 - h_2, h_1 chevron.r
+    - chevron.l h_1 - h_2, h_2 chevron.r
+    = phi(h_1 - h_2)
+    - phi(h_1 - h_2) = 0,
+  $
+  so $||h_1 - h_2|| = 0$, and hence $h_1 = h_2$.
+]
