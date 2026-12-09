@@ -295,7 +295,9 @@
 ]
 
 #proof[
-  Let $f_k in L^p (X, d mu)$ be a Cauchy sequence.
+  Check $p = infinity$ separately.
+  For $p < infinity$,
+  let $f_k in L^p (X, d mu)$ be a Cauchy sequence.
 
   Step 1. Observe that it suffices to find
   $f in L^p (X, d mu)$ with $||f - f_(k_n)||_p -> 0$
