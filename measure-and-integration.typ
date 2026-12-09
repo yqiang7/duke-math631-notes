@@ -3531,24 +3531,32 @@ then $inter.big_(n = 1)^infinity A_n in cal(S)$.
   $
   Then $phi$ is linear since linearity is preserved
   by limits, and $phi_k$ Cauchy implies that
-  $||phi_k||_("op")$ is bounded, so for all
+  $||phi_k||_("op")$ is bounded in $k$, so for all
   $f in V$ with $||f|| = 1$,
   $
     |phi(f)|
     <= sup_k ||phi_k||_("op")""norm(f)
-    <= sup_k ||phi_k||_("op") < infinity.
+    <= sup_k ||phi_k||_("op").
   $
-  Thus $||phi||_("op") < infinity$. Finally,
-  $phi_k -> phi$ in $V'$ since
+  Taking the supremum over all such $f$, we
+  see that $||phi||_("op") <= sup_k ||phi_k||_("op") < infinity$. 
+  Finally, fix $phi_k$ Cauchy implies that
+  for any $epsilon > 0$, there exists $N >= 1$
+  with $||phi_j - phi_k||_("op") < epsilon$
+  for $j, k >= N$. Then for any
+  $f in V$ with $||f||_("op") = 1$ and $k >= N$, we
+  can bound
   $
-    ||phi - phi_k||_("op")
-    = sup_(norm(f) = 1) |phi(f) - phi_k (f)|
-    = sup_(norm(f) = 1) abs(lim_(j -> infinity) (phi_j (f) - phi_k (f)))
-    limits(stretch(->))_(k -> infinity) 0
+    \|phi(f) - phi_k (f)\|
+    = lim_(j -> infinity) \|phi_j (f) - phi_k (f)\|
+    <= lim_(j -> infinity) ||phi_j - phi_k||_("op")
+    <= epsilon.
   $
-  since $|phi_j (f) - phi_k (f)| <= ||phi_j - phi_k||_("op")$.
+  Taking the supremum over
+  such $f$ gives
+  $||phi - phi_k||_("op") <= epsilon$
+  for all $k >= N$, so $||phi - phi_k||_("op") -> 0$.
 ]
-// seems sketchy?
 
 // == Orthogonality in Hilbert Spaces
 //
