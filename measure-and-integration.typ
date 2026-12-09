@@ -3366,8 +3366,190 @@ then $inter.big_(n = 1)^infinity A_n in cal(S)$.
   $
 ]
 
-// == Duality
-//
+#proposition[
+  Let $(X, cal(S), mu)$ be a measure space and
+  $f_k : X -> FF$ measurable. Suppose that
+  $f_k -> f$ and $f_k -> g$ in measure.
+  Then $f = g$ a.e.
+]
+
+#proof[
+  If $0 < epsilon <= |f - g| <= |f - f_k| + |f_k - g|$,
+  then $|f - f_k| >= epsilon slash 2$ or $|f_k - g| >= epsilon slash 2$, so
+  $
+    mu({|f - g| >= epsilon})
+    <= mu({|f - f_k| >= epsilon slash 2})
+    + mu({|g - f_k| >= epsilon slash 2})
+    limits(stretch(->))_(k -> infinity) 0.
+  $
+  Then ${ |f - g| > 0 } = union.big_(n = 1)^infinity { |f - g| >= 1 slash n }$
+  has measure zero, so $f = g$ a.e.
+]
+
+#lemma("Borel-Cantelli")[
+  Let $(X, cal(S), mu)$ be a measure
+  space, and let $A_j in cal(S)$ for $j >= 1$.
+  If $sum_(j = 1)^infinity mu(A_j) < infinity$,
+  then $mu(limsup_j A_j) = 0$,
+  where $limsup_j A_j = inter.big_(n = 1)^infinity union.big_(j = n)^infinity A_j$.
+]
+
+#proof[
+  Since $sum_(j = 1)^infinity mu(A_j)$, the tails
+  $sum_(j = n)^infinity mu(A_j)$ converge to $0$
+  as $n -> infinity$, so
+  $
+  mu(union.big_(j = n)^infinity A_j)
+  <= sum_(j = n)^infinity mu(A_j)
+  limits(stretch(->))_(n -> infinity)
+  0.
+  $
+  Since $union.big_(j = n)^infinity A_j$ is
+  decreasing,
+  $mu(limsup_j A_j) = lim_(n -> infinity) mu(union.big_(j = n)^infinity A_j) = 0$
+  by continuity from above, noting that
+  $mu(union.big_(j = 1)^infinity A_j) <= sum_(j = 1)^infinity mu(A_j) < infinity$ by assumption.
+]
+
+#theorem[
+  Let $(X, cal(S), mu)$ be a measure space, and
+  $f_k : X -> FF$ measurable.
+  + If $f_k -> f$ in $L^p$ (with $1 <= p <= infinity$),
+    then $f_k -> f$ in measure.
+  + If $f_k -> f$ in measure, then there is a
+    subsequence $\{f_(n_k)\}_(k = 1)^infinity$ with
+    $f_(n_k) -> f$ pointwise a.e.
+  + If $f_k -> f$ pointwise a.e.
+    and $mu(X) < infinity$, then $f_k -> f$ in measure.
+]
+
+#proof[
+  (1) Check $p = infinity$ separately.
+  For $p < infinity$, Markov's inequality gives
+  for any $epsilon > 0$ that
+  $
+    mu({|f - f_k| >= epsilon})
+    = mu({|f - f_k|^p >= epsilon^p})
+    <= (||f - f_k||_p^p) / epsilon^p
+    limits(stretch(->))_(k -> infinity) 0.
+  $
+
+  (2) Choose $k_j$ increasing such that
+  $A_j = \{\|f_(k_j) - f\| >= 2^(-j)\}$
+  satisfies $mu(A_j) < 2^(-j)$. Then by the
+  Borel-Cantelli lemma,
+  $mu(limsup_j A_j) = 0$. But $x in.not limsup_j A_j$
+  means that $x$ lies only in finitely many
+  $A_j$, so starting from some $N >= 1$, we have
+  for all $k_j >= N$ that
+  $\|f_(k_j)(x) - f(x)\| < 2^(-j)$, i.e.
+  we have $f_(k_j)(x) -> f(x)$ for all $x in.not limsup_j A_j$,
+  hence $f_(k_j) -> f$ pointwise a.e.
+
+  (3) Fix $epsilon > 0$, and set
+  $
+    E_n = union.big_(k = n)^infinity {|f_k - f| >= epsilon}.
+  $
+  Observe that for any $x in inter.big_(n = 1)^infinity E_n$,
+  the sequence $\{f_k (x)\}_(k = 1)^infinity$
+  diverges, so
+  $mu(inter.big_(n = 1)^infinity E_n) = 0$
+  since $f_k -> f$ pointwise a.e. Now the $E_n$
+  are decreasing and $mu(X) < infinity$, so
+  $
+    mu(E_n) limits(stretch(->))_(n -> infinity)
+    mu(inter.big_(n = 1)^infinity E_n) = 0
+  $
+  by the continuity of measure from above.
+  Since ${|f_n - f| >= epsilon} subset.eq E_n$,
+  we get
+  $
+    mu({|f_n - f| >= epsilon})
+    <= mu(E_n) limits(stretch(->))_(n -> infinity) 0.
+    #qedhere
+  $
+]
+
+== Duality
+
+#definition[
+  Let $V$ be a normed vector space.
+  The _continuous dual_ of $V$ is
+  $
+    V' = { "bounded linear functionals" phi : V -> FF}.
+  $
+  For $phi in V'$, its _operator norm_ is
+  $
+    ||phi||_("op") = sup_(norm(f) = 1 \ f in V) |phi(f)|.
+  $
+]
+
+#remark[
+  For a linear map, boundedness (in operator norm)
+  is equivalent to continuity.
+]
+
+#example[
+  Let $(X, cal(S), mu)$ be a measure space and
+  $1 <= p <= infinity$.
+  + On $L^p (X, d mu)$, given any $g in L^(p')(X, d mu)$,
+    $
+      phi(f)
+      = integral_X f g thin d mu, quad f in L^p(X, d mu)
+    $
+    defines a bounded linear functional
+    (boundedness follows from H\u{f6}lder's inequality).
+  + On $RR^d$, we can define
+    $phi(a) = sum_(k = 1)^d a_k b_k$ for
+    $b in RR^d$, this is bounded by Cauchy-Schwarz.
+  ]
+
+#proposition[
+  If $V$ is a normed vector space,
+  then $V'$ with $norm(dot.c)_("op")$ is a Banach space.
+]
+
+#proof[
+  It is easy to check that $V'$ is a vector space
+  (under the usual
+  pointwise addition and scalar multiplication),
+  and that $norm(dot.c)_("op")$
+  defines a norm on $V'$.
+
+  To check that $V'$ is complete, let
+  $phi_k in V$ be a Cauchy sequence. Then for all
+  $f in V$,
+  $
+    |phi_k (f) - phi_j (f)|
+    <= ||phi_k - phi_j||_("op")""norm(f),
+  $
+  so $\{phi_k (f)\}_(k = 1)^infinity$ is also Cauchy.
+  Thus by the completeness of
+  $FF$ (either $RR$ or $CC$), we can define
+  $
+    phi(f) = lim_(k -> infinity) phi_k (f), quad f in V.
+  $
+  Then $phi$ is linear since linearity is preserved
+  by limits, and $phi_k$ Cauchy implies that
+  $||phi_k||_("op")$ is bounded, so for all
+  $f in V$ with $||f|| = 1$,
+  $
+    |phi(f)|
+    <= sup_k ||phi_k||_("op")""norm(f)
+    <= sup_k ||phi_k||_("op") < infinity.
+  $
+  Thus $||phi||_("op") < infinity$. Finally,
+  $phi_k -> phi$ in $V'$ since
+  $
+    ||phi - phi_k||_("op")
+    = sup_(norm(f) = 1) |phi(f) - phi_k (f)|
+    = sup_(norm(f) = 1) abs(lim_(j -> infinity) (phi_j (f) - phi_k (f)))
+    limits(stretch(->))_(k -> infinity) 0
+  $
+  since $|phi_j (f) - phi_k (f)| <= ||phi_j - phi_k||_("op")$.
+]
+// seems sketchy?
+
 // == Orthogonality in Hilbert Spaces
 //
 // #pagebreak()
