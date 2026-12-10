@@ -69,14 +69,8 @@
 #pagebreak()
 #include("05-real-complex-measures.typ")
 
-// #pagebreak()
-// = Fourier Analysis
-//
-// == Approximations to the Identity
-//
-// == Fourier Series
-//
-// == Fourier Transform
-//
-// #pagebreak()
-// = Probability
+#pagebreak()
+#include("06-fourier-analysis.typ")
+
+#pagebreak()
+#include("07-probability.typ")

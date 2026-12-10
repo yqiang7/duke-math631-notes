@@ -57,3 +57,4 @@
 #let ran = math.op("Ran")
 #let re = math.op("Re")
 #let im = math.op("Im")
+#let Var = math.op("Var")

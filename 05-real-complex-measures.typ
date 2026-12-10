@@ -215,6 +215,6 @@
   $|nu|$ is a (positive) measure.
 ]
 
-// == Decomposition Theorems
-//
-// == Measures on $RR$
+== Decomposition Theorems
+
+== Measures on $RR$
