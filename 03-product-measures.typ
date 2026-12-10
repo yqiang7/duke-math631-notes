@@ -418,9 +418,9 @@
 ]
 
 #theorem("Tonelli")[
-  Let $(X, cal(S), mu), (Y, cal(T), nu)$ be
-  $sigma$-finite measure spaces,
-  $f : X times Y -> [0, infinity]$ measurable
+  Let $(X, cal(S), mu)$ and $(Y, cal(T), nu)$ be
+  $sigma$-finite measure spaces, and suppose that
+  $f : X times Y -> [0, infinity]$ is measurable
   with respect to $cal(S) times.o cal(T)$. Then
   the functions
   $
@@ -559,8 +559,9 @@
 ]
 
 #theorem("Fubini")[
-  Let $(X, cal(S), mu)$ be $sigma$-finite
-  measure spaces, $f in cal(L)^1(X times Y, d(mu times nu))$.
+  Let $(X, cal(S), mu)$ and $(Y, cal(T), nu)$ be $sigma$-finite
+  measure spaces, and suppose that
+  $f in cal(L)^1(X times Y, d(mu times nu))$.
   Then the functions
   $
     x mapsto.long integral_Y f(x, y) thin d nu
