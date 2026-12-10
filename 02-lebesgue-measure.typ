@@ -630,7 +630,7 @@
     |{x in RR : h^*(x) > c}|
     <= (3 norm(h)_1) / c.
   $
-  In otherwords, $h^*$ is _weak-$L^1$_.
+  In other words, $h^*$ is _weak-$L^1$_.
 ]
 
 #proof[
