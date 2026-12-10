@@ -55,3 +55,5 @@
 #let esssup = math.op($upright("ess") thin upright("sup")$, limits: true)
 #let dist = math.op("dist")
 #let ran = math.op("Ran")
+#let re = math.op("Re")
+#let im = math.op("Im")
