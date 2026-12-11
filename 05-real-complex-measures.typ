@@ -215,6 +215,210 @@
   $|nu|$ is a (positive) measure.
 ]
 
+#proof[
+  TODO.
+]
+
+#theorem[
+  Let $(X, cal(S))$ be a measurable space.
+  The set $cal(M)_FF (cal(S))$ of all real (or complex)
+  measures on $(X, cal(S))$ is a vector space with norm
+  $
+    ||nu|| = |nu|(X), quad nu in cal(M)_FF (S)
+  $
+  In particular, $||nu|| < infinity$ for every
+  $nu in cal(M)_FF (cal(S))$.
+]
+
+#proof[
+  TODO.
+]
+
+#theorem[
+  Let $(X, cal(S))$ be a measurable space. Then
+  $cal(M)_FF (cal(S))$ is a Banach space.
+]
+
+#remark[
+  Note the following:
+  + Convergence in the total variation norm
+    $norm(dot.c)$ is very strong. We might intuitively
+    think that
+    $
+      (epsilon) / (pi (x^2 + epsilon^2)) thin d lambda
+    $
+    approximates $delta_0$ as $epsilon -> 0$, but
+    there is no convergence in $norm(dot.c)$.
+  + We have $cal(M)_(CC) ([0, 1]) = (C[0, 1])'$
+    as Banach spaces.
+]
+
 == Decomposition Theorems
+
+#theorem("Hahn decomposition")[
+  Let $nu$ be a real measure on $(X, cal(S))$. Then there
+  exist disjoint sets $A, B in cal(S)$ with
+  $A union B = X$ such that
+  $
+    nu(E) >= 0 "for all" E subset.eq A
+    quad "and" quad
+    nu(E) <= 0 "for all" E subset.eq B.
+  $
+]
+
+#proof[
+  TODO.
+]
+
+#definition[
+  Two measures $nu, mu$ on $(X, cal(S))$ are _(mutually) singular_,
+  written $nu perp mu$, if there exist
+  disjoint $A, B in cal(S)$ with $A union B = X$ such that
+  $
+    nu(E) = 0 "for all" E subset.eq B
+    quad "and" quad
+    mu(E) = 0 "for all" E subset.eq A.
+  $
+]
+
+#example[
+  Consider the following:
+  + For $nu = lambda|_([0, 1]), mu = lambda|_([2, 3])$,
+    we can take $A = (-infinity, 3 slash 2), B = [3 slash 2, infinity)$,
+    so $nu perp mu$.
+  + For $nu = lambda$, $mu = sum_(k = 1)^infinity w_k delta_(x_k)$,
+    we can take $A = RR without \{x_k\}_(k = 1)^infinity, B = \{x_k\}_(k = 1)^infinity$,
+    so $nu perp mu$.
+]
+
+#theorem("Jordan decomposition")[
+  Let $nu$ be a real measure on $(X, cal(S))$. Then
+  there exist unique finite positive measures
+  $nu^(plus.minus)$ such that $nu^+ perp nu^-$ and
+  $
+    nu = nu^+ - nu^-, quad |nu| = nu^+ + nu^-.
+  $
+]
+
+#proof[
+  Choose a Hahn decomposition $A, B$ for $nu$
+  (with $nu(E) >= 0$ for $E subset.eq A$), and set
+  $
+    mu^+ (E) = mu(E inter A), quad
+    mu^- (E) = -mu(E inter B).
+  $
+  Check that this works and the uniqueness
+  as an exercise.
+]
+
+#definition[
+  Let $mu$ be a positive measure on $(X, cal(S))$
+  and $nu$ a complex measure on $(X, cal(S))$. We say that
+  $nu$ is _absolutely continuous_ with respect to
+  $mu$, written $nu << mu$, if
+  $nu(A) = 0$ for every $A in cal(S)$ with
+  $mu(A) = 0$.
+]
+
+#lemma[
+  Let $nu$ be a complex measure on $(X, cal(S))$. Then
+  $nu << |nu|$.
+]
+
+#proof[
+  If $|nu|(A) = 0$, then $|nu(A)| = 0$ by the
+  definition of total variation.
+]
+
+#lemma[
+  Let $mu$ be positive measure on $(X, cal(S))$
+  and $nu$ a complex measure. If $nu << mu$ and
+  $nu perp mu$, then $nu = 0$.
+]
+
+#proof[
+  Since $nu perp mu$, we can choose disjoint
+  $A, B in cal(S)$ with $A union B = X$ such that
+  $nu(E) = 0$ for $E subset.eq B$ and
+  $mu(E) = 0$ for $E subset.eq A$.
+  Then also $nu(E) = 0$ for $E subset.eq A$ since
+  $nu << mu$, so $nu = 0$.
+]
+
+#theorem("Lebesgue decomposition")[
+  Let $mu$ be a positive $sigma$-finite
+  measure on $(X, cal(S))$
+  and $nu$ a complex measure. Then there exist
+  unique complex measures $nu_("ac"), nu_("s")$ such that
+  $
+    nu = nu_("ac") + nu_("s"), quad
+    nu_("ac") << mu "and" nu_("s") perp mu.
+  $
+]
+
+#proof[
+  TODO.
+]
+
+#theorem("Radon-Nikodym")[
+  Suppose $mu$ is a positive $sigma$-finite measure
+  measure on $(X, cal(S))$ and $nu$ is a complex
+  measure with $nu << mu$. Then there exists a unique
+  $h in L^1 (X, d mu)$ such that
+  $nu = h thin d mu$.
+]
+
+#proof[
+  TODO.
+]
+
+#remark[
+  We call the $h in cal(L)^1(X, d mu)$ with
+  $nu = h thin d mu$ the _Radon-Nikodym derivative_
+  of $nu$ with respect to $mu$, and denote it
+  by $d nu slash d mu := h$. Note that
+  for $mu = lambda$ and
+  $
+    nu((-infinity, x]) = integral_(-infinity)^x h thin d lambda,
+  $
+  then the ordinary derivative with respect
+  to $x$ is exactly $h = d nu slash d lambda$.
+]
+
+#theorem[
+  Let $nu$ be a complex measure on $(X, cal(S))$. Then
+  $d nu = h thin d abs(nu)$
+  for some function $h in cal(L)^1 (X, d abs(nu))$
+  with $|h| = 1$ a.e (with respect to $abs(nu)$).
+]
+
+#proof[
+  We know $nu << |nu|$ and
+  $|nu|(X) = ||nu|| < infinity$, so by Radon-Nikodym
+  there exists $h$ with
+  $
+    nu(E) = integral_E h thin d abs(nu), quad E in cal(S).
+  $
+  But then $integral_E 1 thin d abs(nu) = |nu|(E) = integral_E abs(h) thin d abs(nu)$
+  for all $E in cal(S)$,
+  so $abs(h) = 1$ a.e. (with respect to $abs(nu)$).
+]
+
+#remark[
+  For a real measure $nu$, the above result gives
+  the Jordan decomposition by taking
+  the sets ${h = 1}$ and ${h = -1}$.
+]
+
+#remark[
+  Combining the Lebesgue decomposition and
+  Radon-Nikodym, given a $sigma$-finite measure
+  $mu$ on $(X, cal(S))$ and a complex measure $nu$,
+  we can write
+  $
+    nu = nu_("ac") + nu_("s") = h thin d mu + nu_("s"), quad
+    h in cal(L)^1 (X, d mu) "and" nu_("s") perp mu.
+  $
+]
 
 == Measures on $RR$

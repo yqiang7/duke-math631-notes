@@ -610,7 +610,7 @@
   Let $(Omega, cal(F), PP)$ be a probability
   space and $X in L^1(X, d mu)$. Assume
   $cal(G) subset.eq cal(F)$ is a $sigma$-algebra.
-  Then there exists a unique $cal(G)$-measurable
+  Then there exists a unique (a.e.) $cal(G)$-measurable
   random variable $Y$ such that
   $
     integral_A Y thin d PP = integral_A X thin d PP,
@@ -627,7 +627,7 @@
   $
   defines a real measure on $(Omega, cal(G))$,
   and it is clear that $nu << PP$. Thus the Radon-Nikodym
-  theorem gives a unique $cal(G)$-measurable
+  theorem gives a unique (a.e.) $cal(G)$-measurable
   function $Y$ with $nu = Y thin d PP$.
 ]
 
