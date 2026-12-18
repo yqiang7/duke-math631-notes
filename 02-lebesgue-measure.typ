@@ -545,7 +545,7 @@
   and let $f in cal(L)^1(X, d mu)$. Then
   for every $c > 0$, we have
   $
-    mu({x in X : f(x) >= c})
+    mu({x in X : abs(f(x)) >= c})
     <= norm(f)_1 / c.
   $
 ]
@@ -555,9 +555,9 @@
   $
     norm(f)_1
     = integral_X abs(f) thin d mu
-    >= integral_({x : f(x) >= c}) abs(f) thin d mu
-    >= integral_{x : f(x) >= c} c thin d mu
-    = c mu({x : f(x) >= c}). #qedhere
+    >= integral_({x : abs(f(x)) >= c}) abs(f) thin d mu
+    >= integral_{x : abs(f(x)) >= c} c thin d mu
+    = c mu({x : abs(f(x)) >= c}). #qedhere
   $
 ]
 
@@ -657,7 +657,7 @@
   $|F| <= sum_(j = 1)^m |3 I_(k_j)| = 3 sum_(j = 1)^m |I_(k_j)| <= 3 norm(h)_1 slash c$
   by the above bound and disjointness.
   Taking the supremum over $F subset.eq E$ compact,
-  we get $|E| subset.eq 3 norm(h)_1 slash c$.
+  we get $|E| <= 3 norm(h)_1 slash c$.
 ]
 
 #theorem("Lebesgue differentiation theorem")[

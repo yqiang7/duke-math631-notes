@@ -224,7 +224,7 @@
   $f, g : X -> FF$ measurable, we have
   $
     norm(f + g)_p
-    <= norm(f)_p + norm(g)_p
+    <= norm(f)_p + norm(g)_p.
   $
 ]
 
