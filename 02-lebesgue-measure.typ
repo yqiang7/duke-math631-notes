@@ -51,7 +51,7 @@
   Since $epsilon > 0$ was arbitrary, we get
   $|A + t| <= |A|$, and the
   reverse inequality follows by
-  $|A| <= |(A + t) - t| <= |A + t|$.
+  $|A| = |(A + t) - t| <= |A + t|$.
 ]
 
 #theorem("Subadditivity of outer measure")[
