@@ -561,7 +561,7 @@
   $
 ]
 
-#theorem("Simple Vitali covering")[
+#theorem("Finite Vitali covering")[
   Suppose $I_1, dots, I_n subset.eq RR$ are open
   intervals. Then there exist
   $k_1, dots, k_m in {1, dots, n}$ such that

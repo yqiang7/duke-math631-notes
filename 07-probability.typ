@@ -660,3 +660,55 @@
   + If $Y$ is $cal(G)$-measurable,
     then $EE[Y X | cal(G)] = Y EE[X | cal(G)]$.
 ]
+
+#proof[
+  TODO.
+]
+
+#example[
+  Let $S_n = X_1 + dots.c + X_n$,
+  where the $X_i$ are independently
+  and identically distributed random
+  variables taking values
+  in ${0, 1}$ with probability
+  $1 slash 2$. What is
+  $EE[X_1 | S_n]$?
+  Note that by symmetry,
+  $EE[X_j | S_n]$ is independent of
+  $j$, hence
+  $
+    S_n = EE[S_n | S_n]
+    = sum_(j = 1)^n EE[X_j | S_n]
+    = n EE[X_1 | S_n].
+  $
+  Thus we see that
+  $EE[X_1 | S_n] = S_n slash n$.
+]
+
+#definition[
+  Let $(Omega, cal(F), PP)$ be a
+  probability space. Let
+  $cal(F)_1 subset.eq cal(F)_2 subset.eq dots.c$
+  be a filtration of $sigma$-algebras
+  on $Omega$, with each $cal(F)_n$
+  lying in $cal(F)$.
+  A sequence $\{M_n\}_(n = 1)^infinity$
+  of integrable random variables
+  on $(Omega, cal(F))$ is a
+  _martingale_ (with respect to
+  $\{cal(F)_n\}_(n = 1)^infinity$)
+  if $M_n$ is $cal(F)_n$-measurable,
+  and
+  $
+    EE[M_k | cal(F)_n] = M_n, quad k > n.
+  $
+]
+
+#remark[
+  It is sufficient in the
+  definition of a martingale to
+  just require $EE[M_(n + 1) | cal(F)_n] = M_n$
+  for all $n >= 1$, this implies
+  the more general condition
+  by induction and the tower property.
+]

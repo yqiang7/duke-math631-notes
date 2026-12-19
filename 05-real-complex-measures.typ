@@ -216,7 +216,40 @@
 ]
 
 #proof[
-  TODO.
+  It just remains to show countable additivity.
+  Let $A_k in cal(S)$ disjoint. Fix any
+  $m >= 1$, and for each $k <= m$, consider
+  $E_1^((k)), dots, E_(n_k)^(k) subset.eq A_k$
+  disjoint. Then by the
+  definition of $|nu|$,
+  $
+    sum_(k = 1)^m sum_(j = 1)^(n_k) \|nu\(E_j^((k))\)\|
+    <= abs(nu)(union.big_(k = 1)^infinity A_k).
+  $
+  Taking the supremum over all
+  choices of $E_j^((k))$, we
+  get $sum_(k = 1)^m abs(nu)(A_k) <= abs(nu)(union.big_(k = 1)^infinity A_k)$,
+  and since the above holds for all
+  $m >= 1$, we get
+  $sum_(k = 1)^infinity |nu|(A_k) <= abs(nu)(union.big_(k = 1)^infinity A_k)$.
+
+  For the reverse inequality,
+  take any
+  $E_1, dots, E_n subset.eq union.big_(k = 1)^infinity A_k$
+  disjoint. Then
+  $
+    sum_(j = 1)^n \|nu(E_j)\|
+    = sum_(j = 1)^n abs(nu(union.big_(k = 1)^infinity (E_j inter A_k)))
+    = sum_(j = 1)^n abs(sum_(k = 1)^infinity nu(E_j inter A_k))
+  $
+  by the countable additivity of
+  $nu$ (since $E_1, dots, E_n$
+  are disjoint and the $A_k$ are disjoint), so
+  $
+    sum_(j = 1)^n abs(nu(E_j)) <= sum_(k = 1)^infinity sum_(j = 1)^n abs(nu(E_j inter A_k)) <= sum_(k = 1)^infinity abs(nu)(A_k).
+  $
+  Taking $n -> infinity$
+  gives $sum_(j = 1)^infinity abs(nu(E_j)) <= sum_(k = 1)^infinity abs(nu)(A_k)$.
 ]
 
 #theorem[
@@ -231,12 +264,147 @@
 ]
 
 #proof[
-  TODO.
+  We check that $norm(nu) < infinity$
+  for any $nu in cal(M)_(FF)(cal(S))$,
+  leaving the rest as an exercise.
+  Suppose first that $FF = RR$,
+  and suppose otherwise that
+  $abs(nu)(X) = infinity$.
+
+  We first claim that if
+  $abs(nu)(F) = infinity$ for
+  $F in cal(S)$, then for every
+  $M > 1$, there exists
+  $E subset.eq F$ such that
+  $|nu(E)| >= M$. To see this,
+  recall that
+  for real measures,
+  $
+    |nu|(F)
+    = sup_(E_1, E_2 subset.eq F \ "disjoint") (abs(nu(E_1)) + abs(nu(E_2))).
+  $
+  Thus we can find $E_1, E_2 subset.eq F$
+  with $abs(nu(E_1)) + abs(nu(E_2)) >= 2 M$,
+  so one of them is at least $M$.
+
+  Now we will build
+  $E_0 supset.eq E_1 supset.eq E_2 supset.eq dots.c$
+  such that $abs(nu)(E_n) = infinity$
+  and $abs(nu(E_n)) >= n$.
+  Take $E_0 = X$, and define
+  the rest inductively: Given
+  $E_n$, we can find $A subset.eq E_n$ such
+  that
+  $
+    abs(nu(A))
+    >= n + 1 + abs(nu(E_n))
+  $
+  by the claim. Now
+  $nu(E) = nu(A) + nu(E_n without A)$,
+  so
+  $
+    abs(nu(E_n without A))
+    >= abs(nu(A)) - abs(nu(E_n))
+    >= n + 1.
+  $
+  Now $abs(nu)(A) + abs(nu)(E_n without A) = abs(nu)(E_n) = infinity$,
+  so one of $A$ or $E_n without A$
+  still has $abs(nu)$-infinite
+  measure, so we can take
+  $E_(n + 1)$ to be that one.
+  But then
+  $
+    nu(union.big_(n = 1)^infinity E_n)
+    = lim_(n -> infinity)
+    nu(E_n) = infinity,
+  $
+  contradicting the
+  assumption that $nu : S -> RR$.
+
+  For the $FF = CC$ case,
+  write $nu = re nu + im nu$
+  and note that
+  $norm(nu) <= norm(re nu) + norm(im nu)$.
 ]
 
 #theorem[
   Let $(X, cal(S))$ be a measurable space. Then
   $cal(M)_FF (cal(S))$ is a Banach space.
+]
+
+#proof[
+  It just remains to show completeness.
+
+  Step 1. Let $\{nu_k\}_(k = 1)^infinity$
+  be Cauchy in $norm(dot.c)$,
+  so for every $epsilon > 0$,
+  there exists $m >= 1$ such that
+  if $k, j >= m$, then
+  $||nu_k - nu_j|| < epsilon$.
+  Then for every $E in cal(S)$,
+  $
+    |nu_k (E) - nu_j (E)|
+    <= |nu_k - nu_j|(E)
+    <= ||nu_k - nu_j|| < epsilon.
+  $
+  Thus $\{nu_k (E)\}_(k = 1)^infinity$
+  is Cauchy in $RR$, so we can
+  define $nu(E) = lim_(k -> infinity) nu_k (E)$.
+
+  Step 2. We check that
+  $nu$ is a measure. It suffices
+  to check countable additivity.
+  Fix any disjoint $E_n in cal(S)$.
+  Note that finite additivity
+  follows from the definition of $nu$,
+  since each $nu_k$ is a measure.
+  For countable additivity, take
+  any $epsilon > 0$ and find
+  $m >= 1$ such that
+  $||nu_k - nu_j|| < epsilon$ for
+  $k, j >= m$.
+  Find $ell >= 1$ such that
+  $sum_(j = n)^infinity |nu_m (E_j)| < epsilon$
+  for all $n >= ell$.
+  Then for all $k > m$,
+  $
+    sum_(j = n)^infinity |nu_k (E_j)|
+    <= sum_(j = n)^infinity |nu_m (E_j)|
+    + sum_(j = n)^infinity |nu_m - nu_k|(E_j)
+    <= sum_(j = n)^infinity |nu_m (E_j)|
+    + ||nu_m - nu_k||
+    < 2 epsilon.
+  $
+  Then for all $n >= ell$, we can
+  write
+  $
+    nu(union.big_(j = 1)^infinity E_j)
+    - sum_(j = 1)^(n - 1) nu(E_j)
+    = lim_(k -> infinity) (nu_k (union.big_(j = 1)^infinity E_j) - sum_(j = 1)^(n - 1) nu_k (E_j))
+    = lim_(k -> infinity) sum_(j = n)^infinity nu_k (E_j) <= 2 epsilon
+  $
+  since $nu_k$ is a measure and
+  the given bound holds for all
+  $k > m$.
+  Taking $n -> infinity$ and
+  $epsilon -> 0$, we see that
+  $nu(union.big_(j = 1)^infinity E_j) - sum_(j = 1)^infinity nu(E_j) <= 0$,
+  and a similar argument shows the reverse
+  inequality.
+
+  Step 3. Finally, we check
+  that $||nu - nu_k|| -> 0$.
+  For any $E_1, dots, E_n in cal(S)$
+  disjoint and $epsilon > 0$,
+  $
+    sum_(j = 1)^n |(nu - nu_k)(E_j)|
+    = lim_(ell -> infinity) sum_(j = 1)^n |(nu_ell - nu_k)(E_j)|
+    <= lim_(ell -> infinity) ||nu_ell - nu_k||
+    < epsilon
+  $
+  if $k$ is sufficiently large,
+  since $\{nu_k\}_(k = 1)^infinity$
+  is Cauchy in $norm(dot.c)$.
 ]
 
 #remark[
@@ -267,7 +435,54 @@
 ]
 
 #proof[
-  TODO.
+  Step 1. Define
+  $a = sup_(E in cal(S)) nu(E)$
+  (note that $a <= norm(nu) < infinity$).
+  If there exists $A in cal(S)$
+  with $nu(A) = a$, then
+  we are done, since
+  taking $B = X without A$, we have:
+  - if $E subset.eq A$ with
+    $nu(E) < 0$, then
+    $nu(A without E) = nu(A) - nu(E) > a$;
+  - if $E subset.eq B$ with $nu(E) > 0$,
+    then $nu(A union E) = nu(A) + nu(E) > a$,
+  which both contradict the maximality
+  of $a$. So it suffices to find
+  such a set $A$.
+
+  Step 2. Let $A_k$
+  such that $nu(A_k) >= a - 2^(-k)$,
+  and consider
+  $U_(n, m) = union.big_(k = n)^m A_k$. Observe that
+  $
+    nu(U_(n, m) union A_(m + 1))
+    &= nu(U) + nu(A_(m + 1))
+    - nu(U inter A_(m + 1)) \
+    &>= nu(U_(n, m))
+    + a - 2^(-(m + 1)) - a
+    >= nu(U_(n, m)) - 2^(-(m + 1)),
+  $
+  so $nu(U_(n, m)) >= a - sum_(k = n)^m 2^(-k) >= a - 2^(-(n - 1))$.
+  These sets are increasing in $m$,
+  so
+  $
+    nu(union.big_(k = n)^infinity A_k)
+    = lim_(m -> infinity) nu(U_(n, m))
+    >= a - 2^(-(n - 1))
+  $
+  by the continuity of measure
+  from below.
+
+  Step 3. Set
+  $A = inter.big_(n = 1)^infinity union.big_(k = n)^infinity A_k$.
+  The $union.big_(k = n)^infinity A_k$
+  are decreasing, so by
+  continuity from above,
+  $
+    nu(A) = lim_(n -> infinity) nu(union.big_(k = n)^infinity A_k)
+    >= a. #qedhere
+  $
 ]
 
 #definition[
@@ -346,7 +561,7 @@
 ]
 
 #theorem("Lebesgue decomposition")[
-  Let $mu$ be a positive $sigma$-finite
+  Let $mu$ be a positive
   measure on $(X, cal(S))$
   and $nu$ a complex measure. Then there exist
   unique complex measures $nu_("ac"), nu_("s")$ such that
@@ -357,7 +572,61 @@
 ]
 
 #proof[
-  TODO.
+  Assume first that $nu$ is
+  real, and define
+  $
+    b = sup{nu(B) : B in cal(S) "with" mu(B) = 0}.
+  $
+  We claim that there exists
+  $B in cal(S)$ with $nu(B) = b$.
+  Indeed, find $B_k$ such that
+  $mu(B_k) = 0$ and $nu(B_k) = b - 1 slash k$,
+  then for
+  $B = union.big_(k = 1)^infinity B_k$,
+  we have
+  $nu(B) >= b - 1 slash k$
+  for every $k$, so
+  $nu(B) = b$,
+  and $mu(B) = 0$ also by countable
+  subaddtivity.
+
+  Set $A = X without B$, and
+  define $nu_("s")(E) = nu(E inter B)$
+  and $nu_("ac")(E) = nu(E inter A)$.
+  Clearly $nu_("s") perp mu$.
+  Now suppose there exists
+  $E in cal(S)$ with
+  $mu(E) = 0$ but $nu_("ac")(E) > 0$.
+  Then we have $mu(E inter A) = 0$
+  by monotonicity, and so
+  $mu((E inter A) union B) = 0$
+  by subadditivity. But then
+  $
+    nu((E inter A) union B)
+    = nu(B) + nu(E inter A)
+    = b + nu(E inter A) > b,
+  $
+  contradicting the maximality
+  of $b$. Thus
+  $v_("ac") << mu$.
+
+  Check the existence
+  for the complex case as
+  an exercise (split into
+  real and imaginary parts).
+  For uniqueness, suppose
+  $nu = nu_("ac") + nu_("s") = tilde(nu)_("ac") + tilde(nu)_("s")$
+  with the desired properties.
+  Then
+  $
+    nu_("ac") - tilde(nu)_("ac")
+    = tilde(nu)_("s") - nu_("s")
+  $
+  is both absolutely continuous
+  and singular with
+  respect to $mu$, so
+  $nu_("ac") - tilde(nu)_("ac")
+    = tilde(nu)_("s") - nu_("s") = 0$.
 ]
 
 #theorem("Radon-Nikodym")[
@@ -369,7 +638,110 @@
 ]
 
 #proof[
-  TODO.
+  First assume $mu$ is
+  finite and $nu$ is a (finite)
+  positive measure. Define a
+  linear functional
+  $
+    phi : L^2(X, d(mu + nu))
+    &--> RR \
+    f &mapsto.long integral_X f thin d nu.
+  $
+  Clearly $phi$ is linear, and we
+  have
+  $
+    |phi(f)|
+    <= integral_X |f| thin d nu
+    <= integral_X |f| thin d(mu + nu)
+    &<= (integral_X |f|^2 thin d(mu + nu))^(1 slash 2)
+    (integral_X 1 thin d(mu + nu))^(1 slash 2) \
+    &= norm(f)_(L^2(X, d(mu + nu)))
+    (mu(X) + nu(X))^(1 slash 2)
+  $
+  by the Cauchy-Schwarz inequality,
+  so $phi$ is also bounded.
+
+  Thus by the Riesz representation
+  theorem, there exists
+  $g in L^2 (X, d(mu + nu))$
+  such that
+  $
+    integral_X f thin d nu
+    = integral_X f g thin d(mu + nu), quad
+    f in L^2 (X, d(mu + nu)),
+  $
+  and rearranging the above gives
+  $
+     integral_X f (1 - g) thin d nu
+     = integral_X f g thin d mu,
+     quad f in L^2 (X, d(mu + nu)).
+  $
+  Note that $0 <= g < 1$
+  $mu$-a.e. (hence also $nu$-a.e. since
+  $nu << mu$), since:
+  - for $A = {x in X : g(x) >= 1}$, taking
+    $f = chi_A$ gives
+    $
+      0 >= integral_A (1 - g) thin d nu
+      = integral_A g thin d mu
+      >= mu(A),
+    $
+    and so we see that $mu(A) = 0$;
+  - if $B = {x in X : g(x) < 0}$ has
+    $mu(B) > 0$,
+    then taking $f = chi_B$ gives
+    $
+      nu(B) <= integral_B (1 - g) thin d nu
+      = integral_B g thin d mu < 0,
+    $
+    contradicting the assumption
+    that $nu$ is positive.
+  Thus we may define
+  $h = g slash (1 - g)$. Let
+  $E in cal(S)$ be arbitrary, and
+  set
+  $
+    F_k = {x in X : 1 / (1 - g(x)) <= k}, quad k in ZZ^+.
+  $
+  Note that $mu(X without union.big_(k = 1)^infinity F_k) = nu(X without union.big_(k = 1)^infinity F_k) = 0$
+  since $g < 1$ $mu$-a.e and
+  $nu$-a.e. Consider
+  $
+    f_k = 1 / (1 - g) chi_(E inter F_k)
+    in L^2 (X, d(mu + nu)),
+  $
+  since $f_k$ is bounded
+  $mu$-a.e. (hence also $nu$-a.e.
+  since $nu << mu$). Now
+  $
+    nu(E inter F_k)
+    = integral_(E inter F_k) (1 - g) / (1 - g) thin d nu
+    = integral_(E inter F_k) g / (1 - g) thin d mu
+    = integral_(E inter F_k) h thin d mu,
+  $
+  and taking $k -> infinity$,
+  we get
+  $nu(E) = integral_E h thin d mu$
+  (since $mu(X without union.big_(k = 1)^infinity F_k) = nu(X without union.big_(k = 1)^infinity F_k) = 0$).
+  Since $E in cal(S)$ was
+  arbitrary, we see that
+  $nu = h thin d mu$.
+
+  Check the cases where $mu$
+  is $sigma$-finite and $nu$ is
+  complex as an exercise.
+  For uniqueness,
+  suppose that
+  we have $nu = h thin d mu = tilde(h) thin d mu$
+  for $h, tilde(h) in cal(L)^1 (X, d mu)$.
+  Then
+  $
+    integral_E (h - tilde(h)) thin d mu
+    = nu(E) - nu(E) = 0, quad E in cal(S),
+  $
+  hence $h = tilde(h)$ $mu$-a.e.,
+  i.e. $h = tilde(h)$ as
+  elements of $L^1 (X, d mu)$.
 ]
 
 #remark[
