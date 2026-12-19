@@ -697,7 +697,7 @@
   on $(Omega, cal(F))$ is a
   _martingale_ (with respect to
   $\{cal(F)_n\}_(n = 1)^infinity$)
-  if $M_n$ is $cal(F)_n$-measurable,
+  if $M_n$ is $cal(F)_n$-measurable
   and
   $
     EE[M_k | cal(F)_n] = M_n, quad k > n.
