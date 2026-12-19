@@ -967,7 +967,7 @@
   $alpha > 0$. Suppose $t in RR without K$, and
   define $tilde(nu) = nu|_(RR without K)$. Then
   since $RR without K$ is open, the limit superior
-  can be computed in $RR without K$:
+  can be computed in $RR without K$, so
   $
     limsup_(b -> 0) nu((t - b, t + b)) / (2 b)
     <= tilde(nu)^* (t),

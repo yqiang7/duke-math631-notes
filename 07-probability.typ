@@ -170,7 +170,7 @@
   (by monotone convergence)
   $
     EE[X]
-    <= integral_RR x thin d mu(X) <= E[X]. #qedhere
+    <= integral_RR x thin d mu(X) <= EE[X]. #qedhere
   $
 ]
 
