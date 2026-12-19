@@ -7,7 +7,7 @@
 #definition[
   A _probability space_ is a measure space $(Omega, cal(F), PP)$
   with $PP(Omega) = 1$. We call $Omega$
-  the _sample space_ and $E in cal(F)$ an event.
+  the _sample space_ and $E in cal(F)$ an _event_.
   A _random variable_ is a measurable function
   $X: Omega -> RR$.
 ]
