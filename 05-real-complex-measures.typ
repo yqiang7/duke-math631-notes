@@ -794,3 +794,217 @@
 ]
 
 == Measures on $RR$
+
+#remark[
+  If $mu$ is a finite (positive) measure on
+  $(RR, cal(B))$, then its _distribution function_
+  $
+    F_mu (x) = mu((-infinity, x]), quad x in RR
+  $
+  is a monotone increasing function. It is also
+  right-continuous by continuity from above, since
+  $
+    (-infinity, x] = inter.big_(n = 1)^infinity (-infinity, x + 1 slash n]
+  $
+]
+
+#theorem[
+  Let $F : RR -> [0, infinity)$ be monotone
+  increasing, bounded, and right-continuous with
+  $lim_(x -> -infinity) F(x) = 0$. Then there is a
+  unique finite (positive) measure $mu$
+  on $(RR, cal(B))$, called the
+  _Lebesgue-Stieltjes measure_ associated to $F$,
+  such that $mu((c, d]) = F(d) - F(c)$ for
+  $c <= d$.
+]
+
+#remark[
+  Can we classify (finite, positive) measures $mu$ on $RR$?
+  Let $F$ be the distribution function of $mu$. Since
+  $F$ is monotone, it has countably
+  many (jump) discontinuities, so we can extract a
+  _pure point_ part of $mu$:
+  $
+    mu_("pp") = sum_(k = 1)^infinity w_k delta_(x_k),
+  $
+  where the $x_k$ are the discontinuities of $F$
+  and $w_k = F(x_k) - lim_(x arrow.tr x_k) F(x)$.
+
+  What remains is $mu_("c")$ with a continuous distribution
+  function, which can be written as
+  $
+    mu_("c") = mu_("ac") + mu_("sc")
+  $
+  with $mu_("sc") perp lambda$ and $mu_("ac") = f thin d lambda << lambda$
+  by the Lebesgue decomposition and
+  Radon-Nikodym theorem. The piece
+  $mu_("sc")$ is called the _singular continuous_ part
+  of $mu$.
+]
+
+#theorem[
+  Any finite positive measure $mu$ on $(RR, cal(B))$
+  can be written as
+  $
+    mu =
+    mu_("pp")
+    + mu_("ac")
+    + mu_("sc"),
+  $
+  where $mu_("pp") = sum_(k = 1)^infinity w_k delta_(x_k)$,
+  $mu_("ac") = f thin d lambda$, and
+  $mu_("sc") perp lambda$ with a continuous distribution
+  function.
+]
+
+#example[
+  Let $cal(C) subset.eq [0, 1]$ be the Cantor set,
+  constructed iteratively by repeatedly
+  removing the middle-thirds of each
+  remaining interval, i.e.
+  $cal(C) = inter.big_(n = 0)^infinity cal(C)_n$ where
+  $
+    cal(C)_0 = [0, 1], quad
+    cal(C)_1 = [0, 1 slash 3] union [2 slash 3, 1], quad
+    dots.
+  $
+  Observe that the $cal(C)_n$ are decreasing and
+  $|cal(C)_(n + 1)| = (2 slash 3)|cal(C)_n|$, hence
+  $
+    |cal(C)|
+    = lim_(n -> infinity) |cal(C)_n|
+    = lim_(n -> infinity)(2 slash 3)^n|cal(C)_0|
+    = 0
+  $
+  by continuity from above. We can also view $cal(C)$
+  as the numbers in $[0, 1]$ which admit a base-3
+  expansion using only the digits $0$ and $2$. Using
+  this, we can define
+  the _Cantor-Lebesgue_ function $Lambda : [0, 1] -> [0, 1]$
+  by the following procedure:
+  - If $x in cal(C)$, write $x$ in base-3 using 
+    only $0$ and $2$, replace each $2$ with a $1$, and
+    interpreting the result in base-2.
+  - If $x in.not cal(C)$, truncate the base-3 expansion
+    of $x$ after the first $1$, replace every $2$ before
+    the first $1$ by a $1$, and interpreting the
+    result in base-2.
+  One can check that $Lambda$ is continuous, increasing,
+  and onto $[0, 1]$. Thus we may extend
+  $Lambda$ to an increasing continuous
+  function $Lambda : RR -> [0, infinity)$ by
+  setting $Lambda(x) = 0$ for $x < 0$ and
+  $Lambda(x) = 1$ for $x > 1$, and there is a
+  corresponding Lebesgue-Stieltjes measure $mu_(cal(C))$
+  with distribution function $Lambda$. One
+  can also check $Lambda' = 0$ $lambda$-a.e., so
+  $mu_(cal(C))$ is singular continuous
+  with respect to $lambda$.
+]
+
+#remark[
+  The Cantor set can also be used to show the
+  existence of a Lebesgue measurable set which
+  is not Borel. Using the base-3 characterization
+  of $cal(C)$ and a diagonalization argument, one
+  can show that $\# cal(C) = \# RR$, and since
+  $|cal(C)| = 0$, every subset of $cal(C)$ is Lebesgue
+  measurable. But one can check there are only
+  $\# RR$ many Borel sets, so there is
+  some subset of $cal(C)$ which is not
+  Borel.
+]
+
+#definition[
+  Let $nu$ be a finite positive measure on
+  $(RR, cal(B))$. Its _maximal function_ is
+  $
+    nu^*(t) = sup_(b > 0) (nu((t - b, t + b))) / (2 b),
+    quad t in RR.
+  $
+]
+
+#example[
+  For $h in cal(L)^1 (RR)$, its Hardy-Littlewood
+  maximal function is
+  $h^* = (|h| thin d lambda)^*$.
+]
+
+#lemma("Maximal inequality for finite Borel measures")[
+  Let $nu$ be a finite (positive) measure on
+  $(RR, cal(B))$ and $c > 0$. Then
+  $
+    |{t in RR : nu^* (t) > c}| <= (3 nu(RR)) / c.
+  $
+]
+
+#proof[
+  The proof is essentially the same as for the
+  Hardy-Littlewood maximal inequality, once one checks
+  that finite Borel measures on $RR$ are
+  _inner regular_ (i.e. sets can be approximated in
+  measure by compact sets from the inside).
+]
+
+#proposition[
+  Let $nu$ be a finite positive measure on
+  $(RR, cal(B))$ and $F_nu$ its distribution function.
+  If $nu perp lambda$, then
+  $F_(nu) '(x) = 0$ $lambda$-a.e.
+]
+
+#proof[
+  Since $nu perp lambda$, we can find a set $A in cal(B)$
+  such that $lambda(A) = 0$ and $nu(RR without A) = 0$.
+  Fix $epsilon > 0$ and find compact $K subset.eq A$
+  such that $nu(A without K) < epsilon$. Next fix
+  $alpha > 0$, and set
+  $
+    E_alpha = { t in.not A : limsup_(b -> 0) nu((t - b, t + b)) / (2 b) > alpha }.
+  $
+  It suffices to show that $|E_alpha| = 0$ for all
+  $alpha > 0$. Suppose $t in RR without K$, and
+  define $tilde(nu) = nu|_(RR without K)$. Then
+  since $RR without K$ is open, the limit superior
+  can be computed in $RR without K$:
+  $
+    limsup_(b -> 0) nu((t - b, t + b)) / (2 b)
+    <= tilde(nu)^* (t),
+  $
+  and by the maximal inequality, we have
+  $
+    |{t : tilde(nu)^* (t) > alpha}
+    <= (3 tilde(nu)(RR)) / alpha < (3 epsilon) / alpha.
+  $
+  It follows that $|E_alpha| <= 3 epsilon slash alpha + |K|$,
+  and taking $epsilon -> 0$ gives
+  $|E_alpha| <= |K| = 0$ (since $K subset.eq A$).
+]
+
+#theorem[
+  Let $F : RR -> [0, infinity)$ be monotone increasing,
+  bounded, and right-continuous with
+  $lim_(x -> -infinity) F(x) = 0$, and
+  $mu$ the Lebesgue-Stieltjes measure corresponding
+  to $F$. Then $mu$ splits
+  into $mu_("pp"), mu_("ac"), mu_("sc")$ by:
+  + let $\{x_k\}_(k = 1)^infinity$ be such that
+    $w_k = F(x_k) - lim_(x arrow.tr x_k) F(x) > 0$, and
+    set
+    $mu_("pp") = sum_(k = 1)^infinity w_k delta_(x_k)$;
+  + let $f(x) = F'(x)$, which exists $lambda$-a.e.,
+    and set $mu_("ac") = f thin d lambda$;
+  + set $mu_("sc") = mu - mu_("pp") - mu_("ac")$.
+]
+
+#corollary[
+  Let $F : RR -> [0, infinity)$ be monotone increasing,
+  bounded, and right-continuous with
+  $lim_(x -> -infinity) F(x) = 0$. Then
+  $F$ is differentiable $lambda$-a.e., and
+  $
+    F(b) - F(a) >= integral_a^b F'(x) thin d x, quad
+    a <= b.
+  $
+]
