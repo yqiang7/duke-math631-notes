@@ -352,7 +352,7 @@
 #definition[
   Let $(X, cal(S), mu)$ be a measure space, and
   let $f_k : X -> FF$ measurable. We say that
-  $f_k -> f$ _in measure_, if for every $epsilon > 0$,
+  $f_k -> f$ _in measure_ if for every $epsilon > 0$,
   $
     mu({|f - f_k| >= epsilon})
     limits(stretch(->))_(k -> infinity) 0.
