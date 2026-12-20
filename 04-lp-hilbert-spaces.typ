@@ -91,7 +91,7 @@
   i.e. $p'$ is given by $p' = p slash (p - 1)$.
 ]
 
-#proposition("Young's inequality")[
+#proposition("Young's inequality for products")[
   Suppose $a, b > 0$ and $1 < p < infinity$. Then
   $
     a^p / p + b^(p') / (p') >= a b.
@@ -134,7 +134,8 @@
   $norm(g)_(p') = 0$, so we may assume without loss
   of generality that $norm(f)_p = norm(g)_(p') = 1$
   (divide by the norm and pull out scalars).
-  Then for $1 < p < infinity$, by Young's inequality,
+  Then for $1 < p < infinity$, by Young's inequality
+  for products,
   $
     integral_X abs(f(x)) abs(g(x)) thin d mu
     <= integral_X ((|f(x)|^p) / p + (|g(x)|^(p')) / (p')) thin d mu
@@ -488,7 +489,7 @@
   + On $L^p (X, d mu)$, given any $g in L^(p')(X, d mu)$,
     $
       phi(f)
-      = integral_X f g thin d mu, quad f in L^p(X, d mu)
+      = integral_X f g thin d mu, quad f in L^p (X, d mu)
     $
     defines a bounded linear functional
     (boundedness follows from H\u{f6}lder's inequality).
