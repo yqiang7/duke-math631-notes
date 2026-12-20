@@ -97,7 +97,7 @@
     = 
     integral_(RR^d) (eta(x - y + h e_j) - eta(x - y)) / h f(y) thin d y.
   $
-  Now $eta$ has compute support, and
+  Now $eta$ has compact support, and
   $f in L^p \(RR^d\)$ implies $f in L^1_("loc") \(RR^d\)$,
   so
   $
