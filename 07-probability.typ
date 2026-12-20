@@ -434,7 +434,7 @@
   that remain (by independence and $EE\[X_j\] = 0$) are
   $
     EE\[(X_1 + dots.c + X_n)^4\]
-    = sum_(j = 1)^n EE\[X^4\] + sum_(i != j) EE\[X_i\]^2 EE\[X_j\]^2.
+    = sum_(j = 1)^n EE\[X^4\] + sum_(i != j) EE\[X_i^2\] EE\[X_j^2\].
   $
   By the Cauchy-Schwarz inequality, we have
   $EE\[X_i^2\] <= EE\[X_i^4\]^(1 slash 2)$, and so
