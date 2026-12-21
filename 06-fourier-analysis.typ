@@ -216,6 +216,170 @@
 
 == Fourier Series
 
+#remark[
+  Let $TT = [-pi, pi]$ with endpoints $plus.minus pi$
+  identified, and
+  $e_k (x) = e^(i k x) in L^2(TT)$. One can check
+  that the $e_k$ are orthogonal: We have
+  $chevron.l e_k, e_m chevron.r = 2 pi delta_(k, m)$,
+  where
+  $
+    chevron.l f, g chevron.r = integral_(TT) f(x) overline(g(x)) thin d x, quad f, g in L^2 (TT).
+  $
+  Do the $e_k$ form a basis in $L^2(TT)$? That is,
+  for $f in L^2 (TT)$, do we have
+  $
+    f = 1 / sqrt(2 pi) sum_(k in ZZ) hat(f)_k e_k,
+    quad hat(f)_k = (chevron.l f, e_k chevron.r) / sqrt(2 pi) = 1 / (sqrt(2 pi)) integral_(TT) f(x) e^(-i k x) thin d x
+  $
+  in some suitable sense? Note that the
+  $e_k$ are orthogonal, so the coefficients $hat(f)_k$
+  should be given by the orthogonal projection
+  onto $e_k$.
+]
+
+#proposition[
+  Suppose $f in C^n (TT)$. Then $|hat(f)_k| <= C abs(k)^(-n)$.
+]
+
+#proof[
+  Integrating by parts, we have
+  $
+    |hat(f)_k|
+    &= abs(1 / (sqrt(2 pi)) integral_(TT) f(x) e^(- i k x) thin d x)
+    = abs(1 / (k sqrt(2 pi)) integral_(TT) f'(x) e^(- i k x) thin d x) \
+    &= dots.c
+    = abs(1 / (k^n sqrt(2 pi)) integral_(TT) f^((n))(x) e^(- i k x) thin d x)
+    <= norm(f)_(C^n (TT)) / (sqrt(2 pi) k^n).
+  $
+  where the boundary terms vanish by periodicity.
+]
+
+#remark[
+  We can write the partial sums of the Fourier
+  series by
+  $
+    tilde(f)_N
+    = 1 / (sqrt(2 pi)) sum_(abs(k) <= N) hat(f)_k e^(i k x)
+    &= 1 / (2 pi) sum_(abs(k) <= N) integral_(TT) f(y) e^(i k (x - y)) thin d y \
+    &= 1 / (2 pi) integral_(TT) f(y) sum_(abs(k) <= N) e^(i k (x - y)) thin d y
+    = f * D_N,
+  $
+  where $D_N$ is the _Dirichlet kernel_ given by
+  $
+    D_N (x) = 1 / (2 pi) sum_(abs(k) <= N) e^(i k x)
+    = 1 / (2 pi) (sin((N + 1 slash 2) x)) / (sin(x slash 2)).
+  $
+  However, note that $\{D_N\}$ is not an approximation
+  of the identity, in fact $||D_N||_1 tilde log N$.
+  We can instead consider sums with a smoother cutoff:
+  $
+    f_N
+    = 1 / (sqrt(2 pi)) sum_(abs(k) <= N) (1 - abs(k) / N) hat(f)_k e^(i k x)
+    = 1 / (2 pi) integral_(TT) f(y) sum_(abs(k) <= N) (1 - abs(k) / N) e^(i k (x - y)) thin d y
+    = f * F_N,
+  $
+  where $f_N$ is the _Fej\u{e9}r kernel_ given by
+  $
+    F_N (x) = 1 / (2pi) sum_(abs(k) <= N) (1 - abs(k) / N) e^(i k x)
+    = 1 / (2 pi (N + 1)) (sin((N + 1 slash 2) x) / (sin(x slash 2)))^2.
+  $
+  The latter formula can be checked by writing sine
+  in its exponential form, multiplying by the denominator
+  on both sides,
+  and then computing Fourier coefficients on both sides
+  (since both sides lie in the finite-dimensional
+  subspace of $L^2(TT)$ spanned by $e^(i k x)$
+  for $abs(k) <= N$).
+]
+
+#proposition[
+  The Fej\u{e9}r kernel $\{F_N\}$ is an approximation
+  of the identity.
+]
+
+#proof[
+  Clearly $F_N >= 0$, and a computation using the
+  sum formula for $F_N$ shows
+  $integral_(-pi)^pi F_N thin d x = 1$ for every $N >= 1$.
+  Finally, using the sine formula for $F_N$, one finds
+  for any $sigma > 0$ that
+  $
+    integral_(abs(x) >= sigma) F_N thin d x
+    <= 1 / (2 pi (N + 1)) 1 / (sin(sigma slash 2))^2
+    limits(stretch(->))_(N -> infinity) 0. #qedhere
+  $
+]
+
+#theorem[
+  If $f in C(TT)$, then $||F_N * f - f||_infinity -> 0$
+  as $N -> infinity$. If $f in L^p (TT)$ 
+  with $1 <= p < infinity$, then
+  $||F_N * f - f||_p -> 0$ as $N -> infinity$.
+]
+
+#proof[
+  Similar to before, the result for
+  $\{eta_delta\}$ holds for any approximation of the
+  identity.
+]
+
+#corollary[
+  Trigonometric polynomials are dense in
+  $C(TT)$ and $L^p (TT)$ for $1 <= p < infinity$.
+]
+
+#proof[
+  This follows since $F_N * f = f_N$
+  is a trigonometric polynomial.
+]
+
+#theorem[
+  The $\{e_k\}_(k in ZZ)$ form a basis in $L^2(TT)$:
+  If $hat(f)_k = 0$ for all $k in ZZ$,
+  then $f = 0$. Also,
+  $
+    tilde(f)_N = sum_(abs(k) <= N) hat(f)_k e^(i k x)
+    limits(stretch(->))_(N -> infinity)^(L^2)
+    f, quad f in L^2 (TT).
+  $
+]
+
+#proof[
+  Suppose $hat(f)_k = 0$ for every $k in ZZ$, then
+  $f_N = 0$ for all $N >= 1$. But $f_N -> f$ in
+  $L^2(TT)$, so it follows that $f = 0$. For the
+  latter statement,
+  observe that
+  $
+    chevron.l f - tilde(f)_N, tilde(f)_N chevron.r = 0
+  $
+  (since $chevron.l f - tilde(f)_N, e_k chevron.r = 0$
+  for all $abs(k) <= N$), so by the Pythagorean theorem,
+  $
+    ||f||_2^2
+    = ||tilde(f)_N||_2^2 + ||f - tilde(f)_N||_2^2
+    = sum_(abs(k) <= N) |hat(f)_k|^2 + ||f - tilde(f)_N||_2^2.
+  $
+  Thus $sum_(abs(k) <= N) |hat(f)_k|^2$
+  converges, which implies that $\{tilde(f)_N\}$
+  is Cauchy. So $tilde(f)_N -> h in L^2 (TT)$, and
+  $
+    \(hat(tilde(f)_N)\)_k
+    limits(stretch(->))_(N -> infinity) hat(h)_k, quad
+    k in ZZ
+  $
+  by H\u{f6}lder's inequality. As
+  $hat(f)_k = \(hat(tilde(f)_N)\)_k$ for $abs(k) <= N$,
+  we get $hat(h)_k = hat(f)_k$ for all $k in ZZ$, so
+  $h = f$.
+]
+
+#corollary("Parseval's identity")[
+  For $f in L^2 (TT)$, we have
+  $||f||_2^2 = sum_(k in ZZ) |hat(f)_k|^2$.
+]
+
 == Fourier Transform
 
 #definition[
@@ -225,11 +389,132 @@
     = hat(f)(k)
     = 1 / (2 pi)^(d slash 2) integral_(RR^d) f(x) e^(-i k x) thin d x, quad k in RR^d.
   $
-  Here, we again use the notation $k x := k dot.c x$
+  Here, we use the notation $k x := k dot.c x$
   for $k, x in RR^d$.
 ]
 
 #remark[
   It is immediate from the definition that
   $||hat(f)||_infinity <= (2 pi)^(-d slash 2) norm(f)_1$.
+]
+
+#definition[
+  The _Schwartz space_ on $RR^d$ is
+  $
+    cal(S)\(RR^d\)
+    := { f in C\(RR^d\) : (1 + |x|^2)^N abs(D^alpha f) "bounded for all" N >= 1, "multi-index" alpha }.
+  $
+]
+
+#remark[
+  We have $C_c^infinity \(RR^d\) subset.eq cal(S)\(RR^d\)$,
+  and $e^(-abs(x)^2) in cal(S)\(RR^d\) without C_c^infinity \(RR^d\)$.
+]
+
+#proposition[
+  If $f in cal(S)\(RR^d\)$, then $hat(f) in cal(S)\(RR^d\)$.
+]
+
+#proof[
+  This follows from $cal(F)\(x_j f\) = i partial_(k_j) hat(f)$
+  and $cal(F)\(partial_(x_j) f\) = i k_j hat(f)$
+  (integrate by parts).
+]
+
+#proposition[
+  For any $a > 0$, we have
+  $cal(F)\(e^(-a abs(x)^2)\) = (2 a)^(-d slash 2) e^(-abs(k)^2 slash 4 a)$.
+]
+
+#proof[
+  By Fubini's theorem, we can write
+  $
+    cal(F)\(e^(-a abs(x)^2)\)
+    = 1 / (2 pi)^(d slash 2) integral_(RR^d) e^(-i k x) e^(-a abs(x)^2) thin d x
+    = product_(j = 1)^d 1 / (sqrt(2 pi)) integral_(RR) e^(-i k_j x_j - a x_j^2) thin d x_j,
+  $
+  so it suffices to compute the integral in
+  one dimension. We have
+  $
+   integral_(RR) e^(-i k_j x_j - a x_j^2) thin d x_j
+   = integral_(RR) e^(-a \(x_j + i k_j slash 2 a\)^2 - k_j^2 slash 4 a) thin d x_j.
+  $
+  Viewing this as a contour integral along
+  the line $x_j + i k_j slash 2 a$ (parametrized by
+  $x_j$) and using the rapid decay as
+  $|x_j| -> infinity$, we may deform
+  the contour to the line $x_j$ by Cauchy's theorem:
+  $
+    integral_(RR) e^(-i k_j x_j - a x_j^2) thin d x_j
+    = e^(-k_j^2 slash 4 a) integral_(RR) e^(-a x_j^2) thin d x_j
+    = sqrt(pi / a) e^(-k_j^2 slash 4 a). #qedhere
+  $
+]
+
+#theorem("Fourier inversion formula")[
+  Suppose $f in cal(S)\(RR^d\)$. Then
+  $
+    f(x) = 1 / (2 pi)^(d slash 2) integral_(RR^d) hat(f)(k) e^(i k x) thin d k.
+  $
+  Moreover, we have $||f||_2 = ||hat(f)||_2$ (_Plancherel's identity_).
+]
+
+#proof[
+  Since $hat(f) in cal(S)\(RR^d\)$, by the dominated
+  convergence theorem we can write
+  $
+    integral_(RR^d) e^(i k x) hat(f)(k) thin d k
+    = lim_(epsilon -> 0)
+    integral_(RR^d) e^(i k x - epsilon abs(k)^2) hat(f)(k) thin d k
+    = lim_(epsilon -> 0)
+    integral_(RR^d) e^(i k x - epsilon abs(k)^2) integral_(RR^d) f(y) e^(-i k y) thin d y thin d k.
+  $
+  Now there is sufficient integrability in $k$ to
+  apply Fubini's theorem:
+  $
+    integral_(RR^d) e^(i k x) hat(f)(k) thin d k
+    &= lim_(epsilon -> 0)
+    integral_(RR^d) f(y) integral_(RR^d) e^(i k (x - y) - epsilon abs(k)^2) thin d k thin d y \
+    &= lim_(epsilon -> 0)
+    integral_(RR^d) f(y) 1 / (4 pi epsilon)^(d slash 2) e^(- abs(x - y)^2 slash 4 epsilon) thin d y,
+  $
+  using the formula for the Fourier transform
+  of a Gaussian. One can check
+  $\{e^(-abs(x)^2 slash 4 epsilon) slash (4 pi epsilon)^(d slash 2)\}$
+  is an approxmation of the identity, so the
+  above convolution converges to $f(x)$ as
+  $epsilon -> 0$.
+
+  For Plancherel's identity, use a similar trick
+  and the inversion formula on
+  $abs(f(x))^2 = f(x) overline(f(x))$:
+  $
+    ||f||_2^2
+    = lim_(epsilon -> 0) integral_(RR^d) abs(f(x))^2 e^(-epsilon abs(x)^2) thin d x
+    = lim_(epsilon -> 0) integral_(RR^d) e^(-epsilon abs(x)^2)
+     integral_(RR^d) e^(i k x) hat(f)(k) thin d k
+     integral_(RR^d) e^(-i tau x) overline(hat(f)(tau)) thin d tau thin d x.
+  $
+  Now use Fubini's theorem to exchange orders:
+  $
+    ||f||_2^2
+    = lim_(epsilon -> 0) integral_(RR^d) integral_(RR^d) hat(f)(k) overline(hat(f)(tau)) integral_(RR^d) e^(-epsilon abs(x)^2 - i(k - tau) x) thin d x thin d tau thin d k
+    = integral_(RR^d) |hat(f)(k)|^2 thin d k. #qedhere
+  $
+]
+
+#remark[
+  Since $cal(S)\(RR^d\)$ is dense in $L^2 \(RR^d\)$
+  (this is already true of $C_c^infinity \(RR^d\)$) and
+  the Fourier transform preserves the $L^2$-norm
+  on $cal(S)\(RR^d\)$, we can use this to extend the
+  Fourier transform to $L^2 \(RR^d\)$. Given
+  $f in L^2 \(RR^d\)$, choose $f_n in cal(S) \(RR^d\)$
+  such that $f_n -> f$ in $L^2 (RR^d)$. Then
+  $\{hat(f)_n\}_(n = 1)^infinity$ is Cauchy
+  in $L^2 (RR^d)$ by Plancherel's identity, so we
+  may define (limit in $L^2 \(RR^d\)$)
+  $
+    cal(F) f := lim_(n -> infinity) hat(f)_n.
+  $
 ]
