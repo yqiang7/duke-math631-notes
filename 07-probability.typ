@@ -646,7 +646,7 @@
 ]
 
 #proposition[
-  Let $(Omega, cal(S), mu)$ be a probability space,
+  Let $(Omega, cal(F), PP)$ be a probability space,
   with $X$ a random variable on $Omega$ and
   $cal(G) subset.eq cal(F)$ a $sigma$-algebra.
   + $EE[EE[X | cal(G)]] = EE[X]$.
@@ -662,7 +662,49 @@
 ]
 
 #proof[
-  TODO.
+  (1) Take $A = Omega in cal(G)$ in the definition of conditional
+  expectation.
+
+  (2) This follows from the definition and uniqueness
+  of conditional expectation.
+
+  (3) This will follow once we prove (6).
+
+  (4) For any $A in cal(G)$, since $X$ and $bold(1)_A$
+  are independent,
+  $
+    integral_A EE[X] thin d PP
+    = PP(A) EE[X] = EE[bold(1)_A] EE[X]
+    = EE[bold(1)_A X]
+    = integral_A X thin d PP,
+  $
+  so $EE[X] = EE[X | cal(G)]$ by the uniqueness of
+  conditional expectation.
+
+  (5) For any $A in cal(H)$, using the definition of
+  conditional expectation,
+  $
+    integral_A EE[EE[X | cal(G)] | cal(H)] thin d PP
+    = integral_A EE[X | cal(G)] thin d PP
+    = integral_A X thin d PP,
+  $
+  where the second equality is since $A in cal(H) subset.eq cal(G)$.
+  Then apply uniqueness.
+
+  (6) First assume
+  $Y = sum_(j = 1)^n c_j bold(1)_(B_j) >= 0$
+  is simple, with $B_j in cal(G)$. Then for any
+  $A in cal(G)$,
+  $
+    integral_A Y EE[X | cal(G)] thin d PP
+    = sum_(j = 1)^n c_j integral_(A inter B_j) EE[X | cal(G)] thin d PP
+    = sum_(j = 1)^n c_j integral_(A inter B_j) X thin d PP
+    = integral_A Y X thin d PP,
+  $
+  where the second equality is since $A inter B_j in cal(G)$.
+  Now use the monotone convergence theorem and
+  then take positive and negative parts to pass to
+  general $cal(G)$-measurable $Y$.
 ]
 
 #example[
@@ -711,4 +753,84 @@
   for all $n >= 1$, this implies
   the more general condition
   by induction and the tower property.
+]
+
+#example[
+  Let $X_j$ be independent, each taking values $plus.minus 1$
+  with probability $1 slash 2$. Set
+  $M_n = X_1 + dots.c + X_n$ and
+  $cal(F)_n = cal(F)(X_1, dots, X_n)$. Then
+  $
+    EE[M_(n + 1) | cal(F)_n]
+    = EE[M_n | cal(F)_n] + EE[X_(n + 1) | cal(F)_n]
+    = M_n + 0 = M_n
+  $
+  since $M_n$ is $cal(F)_n$-measurable and
+  $X_(n + 1)$ is independent with $cal(F)_(n)$.
+  Thus $M_n$ is a martingale.
+]
+
+#example[
+  Let $X_j$ be independent with $EE\[X_j\] = 0$,
+  and suppose in addition that $EE\[X_j^2\] = sigma_j^2 < infinity$.
+  Then $M_n = S_n^2 - sum_(j = 1)^n sigma_j^2$
+  is a martingale with respect to $cal(F)_n = cal(F)(X_1, dots, X_n)$:
+  $
+    EE[M_(n + 1) | cal(F)_n]
+    &= S_n^2 - sum_(j = 1)^(n + 1) sigma_j^2 + EE[2 X_(n + 1) S_n + X_(n + 1)^2 | cal(F)_n] \
+    &= M_n - sigma_(n + 1)^2 + 2 S_n EE[X_(n + 1) | cal(F)_n] + EE[X_(n + 1)^2 cal(F)_n] \
+    &= M_n - sigma_(n + 1)^2 + 0 + sigma_(n + 1)^2 = M_n.
+  $
+]
+
+#example[
+  Let $X_j$ be independent with $EE\[X_j\] = 0$, and
+  $cal(F)_n = cal(F)(X_1, dots, X_n)$.
+  Suppose $B_n$ is an integrable random variable
+  which is $cal(F)_(n - 1)$-measurable. Then
+  $
+    M_n = sum_(j = 1)^n B_j X_j
+  $
+  is a martingale. One can think of $B_n$
+  as a "bet" for the $n$th round
+  based on the outcomes of the previous rounds.
+  Taking $B_n = 2^n$ if $X_1 = dots.c = X_(n - 1) = -1$
+  and $B_n = 0$ if any of $X_1, dots, X_(n - 1)$
+  were equal to $1$ gives the _martingale betting strategy_.
+]
+
+#definition[
+  Let $\{cal(F)_n\}_(n = 1)^infinity$ be a filtration
+  of $sigma$-algebras on a probability space
+  $(Omega, cal(F), PP)$. A _stopping time_
+  with respect to $\{cal(F)_n\}_(n = 1)^infinity$
+  is a random variable $T$ taking values in $ZZ^+ union {infinity}$
+  such that ${ T <= n } in cal(F)_n$
+  for each $n >= 1$.
+]
+
+#example[
+  We have the following:
+  + $T = n$ for some constant $n in ZZ^+$
+    is a stopping time.
+  + If $M_n$ is a martingale and $V subset.eq RR$
+    is a Borel set, then
+    $
+      T = min{ j in ZZ^+ : M_j in V }
+    $
+    is a stopping time.
+  + If $T_1, T_2$ are stopping times, then
+    $T_1 and T_2 := min(T_1, T_2)$ and
+    $T_1 or T_2 := max(T_1, T_2)$ are also
+    stopping times.
+]
+
+#proposition("Optional stopping theorem")[
+  Let $\{cal(F)_n\}_(n = 1)^infinity$ be a filtration
+  of $sigma$-algebras on a probability space
+  $(Omega, cal(F), PP)$. If $M_n$
+  is a martingale and $T$ is a stopping time
+  with respect to $\{cal(F)_n\}_(n = 1)^infinity$,
+  then $Y_n = M_(n and T)$ is also a martingale.
+  In particular, $EE\[Y_n\] = EE\[Y_1\] = EE\[M_1\]$.
 ]
