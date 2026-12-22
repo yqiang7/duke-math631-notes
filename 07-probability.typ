@@ -778,7 +778,7 @@
   $
     EE[M_(n + 1) | cal(F)_n]
     &= S_n^2 - sum_(j = 1)^(n + 1) sigma_j^2 + EE[2 X_(n + 1) S_n + X_(n + 1)^2 | cal(F)_n] \
-    &= M_n - sigma_(n + 1)^2 + 2 S_n EE[X_(n + 1) | cal(F)_n] + EE[X_(n + 1)^2 cal(F)_n] \
+    &= M_n - sigma_(n + 1)^2 + 2 S_n EE[X_(n + 1) | cal(F)_n] + EE[X_(n + 1)^2 | cal(F)_n] \
     &= M_n - sigma_(n + 1)^2 + 0 + sigma_(n + 1)^2 = M_n.
   $
 ]
