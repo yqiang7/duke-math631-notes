@@ -834,3 +834,41 @@
   then $Y_n = M_(n and T)$ is also a martingale.
   In particular, $EE\[Y_n\] = EE\[Y_1\] = EE\[M_1\]$.
 ]
+
+#proof[
+  We can write
+  $
+    Y_n = M_n bold(1)_({T >= n}) + sum_(j = 1)^(n - 1) M_j  bold(1)_({T = j}).
+  $
+  Now $bold(1)_({T >= n + 1})$ is
+  $cal(F)_n$-measurable since
+  ${T <= n} in cal(F)_n$, so
+  $
+    EE[Y_(n + 1) | cal(F)_n]
+    &= EE[M_(n + 1) bold(1)_({T >= n + 1}) | cal(F)_n] + sum_(j = 1)^n M_j bold(1)_({T = j}) \
+    &= bold(1)_({T >= n + 1}) M_n + sum_(j = 1)^n M_j bold(1)_({T = j})
+    = Y_n,
+  $
+  noting that $bold(1)_({T >= n + 1}) M_n + M_n bold(1)_({T = n}) = M_n bold(1)_({T >= n})$.
+
+  The final part follows from taking expectations
+  in $EE[Y_n | cal(F)_1] = Y_1 = M_(1 and T) = M_1$.
+]
+
+#example[
+  Let $X_j$ be independent, each taking values
+  $plus.minus 1$ with probability $1 slash 2$, and
+  consider $M_n = X_1 + dots.c + X_n + 1$.
+  Define
+  $
+    T = min{ n in ZZ^+ : M_n = 0 "or" M_n = N}.
+  $
+  Note that $T$ is finite a.s., and
+  $M_(n and T)$ is a martingale with
+  $M_(n and T) -> M_T$ a.s. as $n -> infinity$. Then
+  $
+    1 = EE[M_0] = EE[M_T]
+    = N dot.c PP(M_T = N) + 0 dot.c PP(M_T = 0),
+  $
+  so we see that $PP(M_T = N) = 1 slash N$.
+]
