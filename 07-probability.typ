@@ -14,7 +14,7 @@
 
 #example[
   If $E in cal(F)$ is an event, then
-  $bold(1)_E := chi_E$ is the _indicator random variable_
+  $bb(1)_E := chi_E$ is the _indicator random variable_
   of $E$.
 ]
 
@@ -158,7 +158,7 @@
   $
     A_(k, n) = { omega in Omega : (k - 1) / n <= X(omega) < k / n}.
   $
-  Then $X - 1 slash n <= sum_(k = 1)^infinity ((k - 1) slash n) bold(1)_(A_(k, n)) <= X$, so
+  Then $X - 1 slash n <= sum_(k = 1)^infinity ((k - 1) slash n) bb(1)_(A_(k, n)) <= X$, so
   $
     EE[X] - 1 / n
     <=
@@ -386,10 +386,10 @@
   (2) Write $union.big_(k = n)^infinity = Omega without inter.big_(k = n)^infinity A_k^c$.
   Consider
   $
-    bold(1)_(inter.big_(k = n)^m A_k^c)
-    = product_(k = n)^m (1 - bold(1)_(A_k))
-    = sum_(S subset.eq {n, dots, m}) (-1)^(|S|) product_(alpha in S) bold(1)_(A_alpha)
-    = sum_(S subset.eq {n, dots, m}) (-1)^(|S|) bold(1)_(inter.big_(alpha in S) A_(alpha)).
+    bb(1)_(inter.big_(k = n)^m A_k^c)
+    = product_(k = n)^m (1 - bb(1)_(A_k))
+    = sum_(S subset.eq {n, dots, m}) (-1)^(|S|) product_(alpha in S) bb(1)_(A_alpha)
+    = sum_(S subset.eq {n, dots, m}) (-1)^(|S|) bb(1)_(inter.big_(alpha in S) A_(alpha)).
   $
   Taking expectations of the above equality, we get
   $
@@ -638,7 +638,7 @@
   $cal(G)$-measurable functions, since for
   any $A in cal(G)$,
   $
-    chevron.l X - EE[X | cal(G)], bold(1)_A chevron.r
+    chevron.l X - EE[X | cal(G)], bb(1)_A chevron.r
     = 0
     quad "if and only if" quad
     integral_A X thin d PP = integral_A EE[X | cal(G)] thin d PP.
@@ -670,12 +670,12 @@
 
   (3) This will follow once we prove (6).
 
-  (4) For any $A in cal(G)$, since $X$ and $bold(1)_A$
+  (4) For any $A in cal(G)$, since $X$ and $bb(1)_A$
   are independent,
   $
     integral_A EE[X] thin d PP
-    = PP(A) EE[X] = EE[bold(1)_A] EE[X]
-    = EE[bold(1)_A X]
+    = PP(A) EE[X] = EE[bb(1)_A] EE[X]
+    = EE[bb(1)_A X]
     = integral_A X thin d PP,
   $
   so $EE[X] = EE[X | cal(G)]$ by the uniqueness of
@@ -692,7 +692,7 @@
   Then apply uniqueness.
 
   (6) First assume
-  $Y = sum_(j = 1)^n c_j bold(1)_(B_j) >= 0$
+  $Y = sum_(j = 1)^n c_j bb(1)_(B_j) >= 0$
   is simple, with $B_j in cal(G)$. Then for any
   $A in cal(G)$,
   $
@@ -838,18 +838,18 @@
 #proof[
   We can write
   $
-    Y_n = M_n bold(1)_({T >= n}) + sum_(j = 1)^(n - 1) M_j  bold(1)_({T = j}).
+    Y_n = M_n bb(1)_({T >= n}) + sum_(j = 1)^(n - 1) M_j  bb(1)_({T = j}).
   $
-  Now $bold(1)_({T >= n + 1})$ is
+  Now $bb(1)_({T >= n + 1})$ is
   $cal(F)_n$-measurable since
   ${T <= n} in cal(F)_n$, so
   $
     EE[Y_(n + 1) | cal(F)_n]
-    &= EE[M_(n + 1) bold(1)_({T >= n + 1}) | cal(F)_n] + sum_(j = 1)^n M_j bold(1)_({T = j}) \
-    &= bold(1)_({T >= n + 1}) M_n + sum_(j = 1)^n M_j bold(1)_({T = j})
+    &= EE[M_(n + 1) bb(1)_({T >= n + 1}) | cal(F)_n] + sum_(j = 1)^n M_j bb(1)_({T = j}) \
+    &= bb(1)_({T >= n + 1}) M_n + sum_(j = 1)^n M_j bb(1)_({T = j})
     = Y_n,
   $
-  noting that $bold(1)_({T >= n + 1}) M_n + M_n bold(1)_({T = n}) = M_n bold(1)_({T >= n})$.
+  noting that $bb(1)_({T >= n + 1}) M_n + M_n bb(1)_({T = n}) = M_n bb(1)_({T >= n})$.
 
   The final part follows from taking expectations
   in $EE[Y_n | cal(F)_1] = Y_1 = M_(1 and T) = M_1$.
