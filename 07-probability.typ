@@ -763,7 +763,7 @@
   $
     EE[M_(n + 1) | cal(F)_n]
     = EE[M_n | cal(F)_n] + EE[X_(n + 1) | cal(F)_n]
-    = M_n + 0 = M_n
+    = M_n + EE[X_(n + 1)] = M_n,
   $
   since $M_n$ is $cal(F)_n$-measurable and
   $X_(n + 1)$ is independent with $cal(F)_(n)$.
