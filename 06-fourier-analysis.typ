@@ -512,7 +512,7 @@
   $f in L^2 \(RR^d\)$, choose $f_n in cal(S) \(RR^d\)$
   such that $f_n -> f$ in $L^2 (RR^d)$. Then
   $\{hat(f)_n\}_(n = 1)^infinity$ is Cauchy
-  in $L^2 (RR^d)$ by Plancherel's identity, so we
+  in $L^2 \(RR^d\)$ by Plancherel's identity, so we
   may define (limit in $L^2 \(RR^d\)$)
   $
     cal(F) f := lim_(n -> infinity) hat(f)_n.
